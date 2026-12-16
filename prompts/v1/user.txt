@@ -1,0 +1,2 @@
+Extract facts from this chronological JSON conversation and previous facts. Cite only the current messages. Omit unchanged previous facts without new evidence.
+{context}

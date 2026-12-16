@@ -66,3 +66,20 @@ def test_backend_privileges():
     with psycopg.connect(URL) as db:
         assert db.execute("SELECT row_security_active('leadpilot.leads')").fetchone()[0]
         assert not db.execute("SELECT has_table_privilege('leadpilot.leads','DELETE')").fetchone()[0]
+
+
+def test_qualification_persistence_and_null_grade():
+    from app.agents.extraction import MockProvider
+    from app.schemas.qualification import Run
+    from app.workflows.qualification import qualify
+
+    repo = PostgresRepository(URL)
+    lead = ingest(repo, Website(submission_id=uuid4().hex, message="website").enquiry()).lead_id
+    response = ('{"facts":{"service_requirement":"website"},"evidence":'
+                '[{"field":"service_requirement","quote":"website","basis":"explicit"}],'
+                '"ambiguous":[],"updated":[],"conflicts":[],"risks":[]}')
+    first = qualify(repo, lead, MockProvider(response))
+    assert first.data.route == "clarify" and first.score.grade is None
+    assert qualify(PostgresRepository(URL), lead, MockProvider()) == first
+    with repo.transaction() as tx:
+        assert len(tx.find(Run, lead_id=lead)) == 1

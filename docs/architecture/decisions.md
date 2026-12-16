@@ -17,3 +17,11 @@ Use globally unique email and phone keys and source-scoped external IDs. Retain 
 ## 004 · Access boundaries
 
 Use a private schema with RLS and a backend group role. Keep the ten requested tables because histories, future jobs, meetings and review decisions each have distinct retention, permissions and lifecycles. Only six tables are writable by the current app. The shared key is for local simulation. Future deployment requires individual authorization, key rotation, request limits, retention controls and a verified provider adapter.
+
+## 005 · Phase 3 durable processing
+
+Use committed messages as the durable inbox and immutable runs as completion receipts. This avoids a second queue write during webhook handling. The trigger is synchronous and the same graph can be driven by a separate bounded sweep. Do not keep a database connection open while waiting for the model. Recheck the revision, lead and reviews under the existing advisory write lock before storing results. Concurrent workers may pay for redundant extraction but cannot commit duplicate proposals. Add leases and a pending-work index if volume grows.
+
+## 006 · Evidence and commercial policy
+
+Gemini extracts typed facts and literal evidence. Python validates quotes and numeric amounts, computes completeness and scores, and owns consent, routing and transitions. Clarifications use deterministic short templates. This keeps score manipulation outside the model contract. Review outcomes keep original CRM identities intact. Historical proposals are evidence only, never scheduled actions. Model outputs can still be semantically incorrect. Evaluate the two prompts independently before making a quality comparison.

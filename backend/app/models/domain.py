@@ -72,12 +72,6 @@ class Qualification(Contact):
         return self
 
 
-class LeadScore(Model):
-    grade: Literal["HOT", "WARM", "COLD"]
-    reason: str
-    signals: list[str]
-
-
 class Record(Model):
     id: UUID = Field(default_factory=uuid4)
     created_at: Instant = Field(default_factory=now)
@@ -133,12 +127,6 @@ class HumanReview(Related):
     candidates: list[UUID]
     status: Literal["open", "resolved"] = "open"
     owner: UUID | None = None
-
-
-class QualificationRun(Related):
-    data: Qualification
-    confidence: Confidence | None = None
-    score: LeadScore | None = None
 
 
 class FollowUp(Related):

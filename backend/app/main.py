@@ -5,10 +5,12 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.api.routes import router
+from app.api.qualification import router as qualification_router
 from app.core.config import load_local_config, validate_database_url
 from app.repositories.postgres import PostgresRepository
 from app.repositories.store import MemoryRepository, Repository, Unavailable
 from app.services.intake import EventConflict
+from app.services.scoring import budget_floors
 
 
 def configured_repository() -> Repository:
@@ -24,9 +26,13 @@ def configured_repository() -> Repository:
 
 
 def create_app(repo: Repository | None = None) -> FastAPI:
+    budget_floors()
+    if os.getenv("PROMPT_VERSION", "v2") not in {"v1", "v2"}:
+        raise RuntimeError("Unsupported prompt version")
     api = FastAPI(title="LeadPilot AI")
     api.state.repository = repo if repo is not None else configured_repository()
     api.include_router(router)
+    api.include_router(qualification_router)
 
     @api.get("/health")
     def health_check() -> dict[str, str]:

@@ -3,9 +3,10 @@ from threading import RLock
 from typing import Iterator, Protocol, TypeVar
 from uuid import UUID
 
-from app.models.domain import Activity, HumanReview, Identity, Lead, Message, Record, WebhookEvent
+from app.schemas.qualification import Run
+from app.models.domain import ErrorRecord, Activity, HumanReview, Identity, Lead, Message, Record, WebhookEvent
 
-TABLES = {Lead: "leads", Identity: "lead_identities", Message: "messages",
+TABLES = {Run: "qualification_runs", ErrorRecord: "error_queue", Lead: "leads", Identity: "lead_identities", Message: "messages",
           Activity: "activity_logs", WebhookEvent: "webhook_events", HumanReview: "human_reviews"}
 T = TypeVar("T", bound=Record)
 

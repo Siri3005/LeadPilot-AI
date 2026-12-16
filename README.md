@@ -2,7 +2,7 @@
 
 Prewise 48-hour AI Engineer evaluation. The goal is to turn Instagram and website enquiries into qualified CRM leads, follow-ups and consultation bookings with human oversight.
 
-**Phase 2** provides authenticated simulated ingestion, CRM reads, identity resolution, audit history, status rules and transactional PostgreSQL or in-memory storage. The independent React starter does not query the API. No real provider, AI qualification, outreach, booking, dashboard or deployment is included.
+**Phase 3** adds Gemini structured extraction, LangGraph orchestration, deterministic scoring, human review and proposed clarification to the persistent CRM. The React starter remains independent. No messaging, booking or deployment is implemented.
 
 ## Phase 2.5 hosted setup
 
@@ -18,7 +18,7 @@ python -m venv .venv
 npm.cmd ci --prefix frontend
 ```
 
-The Python snapshot includes test dependencies. See .env.example for backend process variables. The backend loads LEADPILOT_ENV, LEADPILOT_API_KEY and DATABASE_URL from the repository root .env using python-dotenv without interpolation. Process variables win. For a fresh checkout copy .env.example to .env and replace the key placeholder privately with at least 32 random characters. Leave DATABASE_URL unset for local memory mode. Outside development set LEADPILOT_ENV and configure PostgreSQL. Never put credentials in client code or VITE_ variables.
+The Python snapshot includes test dependencies. See .env.example for backend process variables. The backend loads the allowlisted database, API, model and scoring settings from the repository root .env using python-dotenv without interpolation. Process variables win. For a fresh checkout copy .env.example to .env and replace the key placeholder privately with at least 32 random characters. Leave DATABASE_URL unset for local memory mode. Outside development set LEADPILOT_ENV and configure PostgreSQL. Never put credentials in client code or VITE_ variables.
 
 For the memory walkthrough only, use a separate checkout without a hosted .env or DATABASE_URL process variable. The temporary process key below does not change database selection. Keep the key in this terminal and use it for the examples after starting Uvicorn as a background job or in a child process.
 
@@ -95,3 +95,41 @@ First delivery returns 201, for example:
 Replay returns 200 with duplicate=true. The website follow-up returns 201 with outcome linked. For a review case, submit website/website then website/conflict after the walkthrough. The [ten fixtures](backend/tests/fixtures/) are development examples only. Unrecognized leads return 404, changed replay content 409, invalid data 422, invalid key 401 and unavailable storage or missing server key 503.
 
 See [flow diagrams and state rules](docs/architecture/system.md), [decisions and failure modes](docs/architecture/decisions.md) and [ER diagram, dictionary and Supabase setup](docs/architecture/database.md). Database tests require a dedicated TEST_DATABASE_URL. Without it the default suite skips them.
+
+## Phase 3 configuration
+
+Python 3.13 was exercised with google-genai 3.10.0 and LangGraph 1.3.3. The default [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite) supports structured outputs. Override GEMINI_MODEL in the ignored root .env. PROMPT_VERSION defaults to v2. The masked local scripts/setup_gemini.py dialog installs GEMINI_API_KEY without echo. Restart the backend after changes. The optional mock is injected only in tests. Never put a key in React, shell arguments or a fixture.
+
+Migration [003](database/migrations/003_qualification.sql) has already run on LeadPilot-AI. Do not repeat it. For new databases apply it after 001 and role setup. See the [workflow](docs/architecture/qualification.md), [rubric](docs/product/scoring.md), [prompt pack](prompts/README.md) and [decisions](docs/architecture/decisions.md).
+
+### Authenticated examples
+
+Use Swagger Authorize or a private X-API-Key header. Replace LEAD_ID with an existing synthetic conversation UUID. An explicit POST can call Gemini and persist a result. Ingestion is unchanged. For durable batch processing see the worker instructions in the workflow guide.
+
+| HTTP | Path | Result |
+|---|---|---|
+| POST | /api/v1/leads/LEAD_ID/qualify | Synchronous run or immutable cached result |
+| GET | /api/v1/leads/LEAD_ID/qualification | Current run, evidence and telemetry |
+| GET | /api/v1/leads/LEAD_ID/score | Grade, points and individual contributions, or null if blocked |
+| GET | /api/v1/leads/LEAD_ID/routing | Route, reason, missing fields and proposed questions |
+| GET | /api/v1/human-reviews | Review cases with limit and offset |
+
+Examples using the local walkthrough's authenticated client variables:
+
+```powershell
+$lead = $first.lead_id
+Invoke-RestMethod -Method Post -Uri "$base/leads/$lead/qualify" -Headers $headers
+Invoke-RestMethod "$base/leads/$lead/routing" -Headers $headers
+```
+
+Illustrative incomplete response:
+
+```json
+{"route":"clarify","reason":"Critical information missing","missing":["budget","timeline"],"questions":["What budget range and currency are you considering?","When would you like the project to be ready?"]}
+```
+
+Unconfigured Gemini returns 503 on trigger. Missing lead or current run returns 404. Concurrent conversation changes return 409 for retry. A stored review or error is an HTTP 200 decision, never permission to send.
+
+### Verification boundaries
+
+Offline pytest uses mock replies. Database tests require an explicitly configured local disposable TEST_DATABASE_URL with migration 003. LIVE_GEMINI=1 opts into tests/test_live_gemini.py for one synthetic provider request. The separate scripts/verify_qualification.py uses the approved target, persists a synthetic enquiry and checks idempotency via a new repository. It is not part of pytest. The local ignored secrets/qualification-scored.id keeps retries on the same conversation. A cached replay does not measure new model performance.

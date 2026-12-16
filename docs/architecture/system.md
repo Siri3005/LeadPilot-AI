@@ -13,10 +13,10 @@ flowchart LR
   I --> H[Conflict case and provisional lead]
   H --> R
   CRM[Authenticated CRM reads] --> R
-  DB -.-> G[Planned LangGraph and Gemini extraction]
-  G -.-> D[Planned schema checks and deterministic scoring]
-  D -.-> Q[Planned human queue]
-  H -.-> Q
+  DB --> G[Qualification trigger or sweep and LangGraph extraction]
+  G --> D[Schema checks and deterministic scoring]
+  D --> Q[Human reviews]
+  H --> Q
   D -.-> C[Planned consent and action checks]
   C -.-> F[Planned follow-up or Calendar]
   Q -.-> O[Planned operator UI]
@@ -72,7 +72,7 @@ Every accepted change and its previous/new status share a transaction. OPTED_OUT
 | NEW | QUALIFYING, PARKED |
 | QUALIFYING | AWAITING_CLARIFICATION, SCORED, PARKED |
 | AWAITING_CLARIFICATION | QUALIFYING, PARKED |
-| SCORED | FOLLOW_UP_SENT, BOOKING_PENDING, PARKED |
+| SCORED | QUALIFYING, FOLLOW_UP_SENT, BOOKING_PENDING, PARKED |
 | FOLLOW_UP_SENT | BOOKING_PENDING, PARKED, QUALIFYING |
 | BOOKING_PENDING | MEETING_BOOKED, PARKED |
 | MEETING_BOOKED | CLOSED |
@@ -81,4 +81,4 @@ Every accepted change and its previous/new status share a transaction. OPTED_OUT
 | HANDED_OVER | CLOSED |
 | CLOSED | No additional edges |
 
-Transitions are internal. They do not dispatch, schedule or assign work. A later worker should extract evidence only, validate structured fields, and send uncertain or sensitive cases to an operator. Apply deterministic thresholds separately. Provider failure should leave a retryable task with bounded retries and human escalation.
+Transitions are internal. They do not dispatch, schedule or assign work. The [Phase 3 worker](qualification.md) extracts evidence, applies Python policy and queues uncertain or sensitive cases for review. Future operators must resolve provider failures after bounded retries.

@@ -1,0 +1,375 @@
+{
+  "$defs": {
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "name",
+            "company",
+            "location",
+            "email",
+            "phone",
+            "service_requirement",
+            "requirements",
+            "budget_min",
+            "budget_max",
+            "currency",
+            "timeline",
+            "urgency",
+            "decision_authority",
+            "intent",
+            "consultation"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "explicit",
+            "interpreted"
+          ],
+          "title": "Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "quote",
+        "basis"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Facts": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "email": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Email"
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phone"
+        },
+        "company": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Company"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "service_requirement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Service Requirement"
+        },
+        "budget_min": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget Min"
+        },
+        "budget_max": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget Max"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "timeline": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeline"
+        },
+        "decision_authority": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decision Authority"
+        },
+        "missing_critical_fields": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Missing Critical Fields"
+        },
+        "requirements": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requirements"
+        },
+        "urgency": {
+          "anyOf": [
+            {
+              "enum": [
+                "urgent",
+                "flexible",
+                "normal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Urgency"
+        },
+        "intent": {
+          "anyOf": [
+            {
+              "enum": [
+                "buy",
+                "explore",
+                "low"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intent"
+        },
+        "consultation": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consultation"
+        }
+      },
+      "title": "Facts",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "facts": {
+      "$ref": "#/$defs/Facts"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "ambiguous": {
+      "items": {
+        "enum": [
+          "name",
+          "company",
+          "location",
+          "email",
+          "phone",
+          "service_requirement",
+          "requirements",
+          "budget_min",
+          "budget_max",
+          "currency",
+          "timeline",
+          "urgency",
+          "decision_authority",
+          "intent",
+          "consultation"
+        ],
+        "type": "string"
+      },
+      "title": "Ambiguous",
+      "type": "array"
+    },
+    "conflicts": {
+      "items": {
+        "enum": [
+          "name",
+          "company",
+          "location",
+          "email",
+          "phone",
+          "service_requirement",
+          "requirements",
+          "budget_min",
+          "budget_max",
+          "currency",
+          "timeline",
+          "urgency",
+          "decision_authority",
+          "intent",
+          "consultation"
+        ],
+        "type": "string"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "updated": {
+      "items": {
+        "enum": [
+          "name",
+          "company",
+          "location",
+          "email",
+          "phone",
+          "service_requirement",
+          "requirements",
+          "budget_min",
+          "budget_max",
+          "currency",
+          "timeline",
+          "urgency",
+          "decision_authority",
+          "intent",
+          "consultation"
+        ],
+        "type": "string"
+      },
+      "title": "Updated",
+      "type": "array"
+    },
+    "risks": {
+      "items": {
+        "enum": [
+          "injection",
+          "sensitive",
+          "discount",
+          "commitment",
+          "opt_out"
+        ],
+        "type": "string"
+      },
+      "title": "Risks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "facts",
+    "evidence",
+    "ambiguous",
+    "conflicts",
+    "updated",
+    "risks"
+  ],
+  "title": "Extraction",
+  "type": "object"
+}

@@ -7,7 +7,7 @@ from psycopg import Error
 from psycopg.conninfo import conninfo_to_dict
 
 ROOT = Path(__file__).resolve().parents[3]
-SETTINGS = ("LEADPILOT_ENV", "LEADPILOT_API_KEY", "DATABASE_URL")
+SETTINGS = ("LEADPILOT_ENV", "LEADPILOT_API_KEY", "DATABASE_URL", "GEMINI_API_KEY", "GEMINI_MODEL", "PROMPT_VERSION", "SERVICE_CATALOG", "BUDGET_FLOORS")
 
 
 def load_local_config(path: Path = ROOT / ".env") -> None:

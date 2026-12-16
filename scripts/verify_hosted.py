@@ -59,7 +59,7 @@ def check_tables(db: psycopg.Connection) -> None:
     check({r[0] for r in rows} == ALL, "all ten tables")
     for name, rls, policy, read, insert, elevated, columns in rows:
         expected = {"contact","status","opted_out_at","updated_at"} if name == "leads" else set()
-        check(rls and policy and read == insert == (name in ACTIVE)
+        check(rls and policy and read == (name in ACTIVE | {"qualification_runs"}) and insert == (name in ACTIVE | {"qualification_runs", "error_queue"})
               and not elevated and set(columns) == expected, name + " RLS and grants")
     constraints = db.execute("""
         SELECT conrelid::regclass::text, contype, pg_get_constraintdef(oid), convalidated
