@@ -1,0 +1,50 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*service-account*.json
+client_secret*.json
+token.json
+secrets/
+.npmrc
+
+# Python
+.venv*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage*
+htmlcov/
+
+# Frontend and build products
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+coverage/
+*.local
+
+# Local data, logs and editors
+*.log
+*.sqlite*
+*.db
+*.dump
+*.bak
+*.swp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
