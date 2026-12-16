@@ -5,6 +5,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.api.routes import router
+from app.core.config import load_local_config, validate_database_url
 from app.repositories.postgres import PostgresRepository
 from app.repositories.store import MemoryRepository, Repository, Unavailable
 from app.services.intake import EventConflict
@@ -15,6 +16,7 @@ def configured_repository() -> Repository:
         url = os.environ["DATABASE_URL"].strip()
         if not url:
             raise RuntimeError("DATABASE_URL cannot be empty")
+        validate_database_url(url, os.getenv("LEADPILOT_ENV", "development"))
         return PostgresRepository(url)
     if os.getenv("LEADPILOT_ENV", "development") != "development":
         raise RuntimeError("DATABASE_URL required outside development")
@@ -46,4 +48,5 @@ def create_app(repo: Repository | None = None) -> FastAPI:
     return api
 
 
+load_local_config()
 app = create_app()

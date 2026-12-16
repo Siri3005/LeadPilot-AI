@@ -152,7 +152,8 @@ def test_failure_and_retry(client, monkeypatch):
 
 
 def test_config(monkeypatch):
-    monkeypatch.setenv("DATABASE_URL", "bad")
+    monkeypatch.setenv("LEADPILOT_ENV", "development")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://phase2_test@localhost/test")
     assert isinstance(configured_repository(), PostgresRepository)
     monkeypatch.delenv("DATABASE_URL")
     monkeypatch.setenv("LEADPILOT_ENV", "production")

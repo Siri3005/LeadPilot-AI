@@ -35,10 +35,52 @@ Every child has a lead/time index. Other indexes cover identity and event unique
 
 ## Supabase setup
 
-1. Use a **fresh disposable** PostgreSQL or Supabase database. Inspect the migration first. A database administrator needs schema and role creation privileges. Run the complete SQL once in the SQL editor or via psql with ON_ERROR_STOP. It creates a cluster-wide group role named leadpilot_backend. A collision aborts the transaction. Do not reuse an existing privileged role.
-2. Provision a dedicated LOGIN with a generated password through secure administrative tooling. Grant membership using `GRANT leadpilot_backend TO your_app_login`. Use an inheriting role without superuser, ownership or BYPASSRLS. Do not grant membership to anon or authenticated. Keep leadpilot outside exposed API schemas.
-3. Set DATABASE_URL in the backend process to that login's direct PostgreSQL URI with TLS certificate verification for remote hosts. Use provider connection details, URL-encode secrets and configure the trusted CA. No Supabase REST keys are needed. Never share the URL with Vite.
-4. To exercise the database tests set TEST_DATABASE_URL separately to a **disposable migrated database** using the restricted login. Run pytest from backend. Tests insert synthetic records and leave them for inspection. Without this variable three database tests skip. Never use a production database for tests.
-5. Check that the role has active RLS and no DELETE access. Only leads supports limited column updates. A configured connection failure returns 503. Restart the API after environment changes.
+**Approval gate.** Target LeadPilot-AI, database postgres. Confirm the project reference in Dashboard → Connect and explicitly approve both [001_intake.sql](../../database/migrations/001_intake.sql) and [002_app_login.sql](../../database/setup/002_app_login.sql) before running either. Never share the connection URI, passwords, keys or screenshots of credentials. The second script is for initial provisioning, separate from schema migrations.
 
-Local PostgreSQL 19 was exercised. Hosted Supabase networking, certificate setup and provider-specific privileges remain unverified.
+### Compatibility review
+
+001 runs in one transaction, uses built-in UUID generation, a private schema with qualified repository queries, enum and JSONB checks, unique and composite keys, indexes, RLS policies and grants to a NOLOGIN group. It requires CREATE on the database and role administration privileges. The ten tables are new. A name collision should stop setup, never drop or replace existing objects. Keep leadpilot outside exposed Data API schemas. The app inherits SELECT and INSERT on six active tables and UPDATE on four lead columns. The four reserved tables have no application grants. Policies permit all rows for that group, so this is backend isolation for one project, not tenant isolation.
+
+The [shared session pooler](https://supabase.com/docs/guides/database/connecting-to-postgres) uses port 5432. Psycopg opens one connection per transaction. Writes use READ COMMITTED and pg_advisory_xact_lock with a five-second lock timeout. Commit or rollback releases the lock. Reads use repeatable-read snapshots. No session state must survive reconnection. See verification status below for target checks.
+
+### Before approval
+
+1. In LeadPilot-AI open Connect → Session pooler. Record the exact host and project reference privately. Do not copy the administrator URI into .env.
+2. Download the project's CA certificate from Database Settings → SSL configuration. Save it as secrets/supabase.crt under the repository root. See [Supabase TLS guidance](https://supabase.com/docs/guides/platform/ssl-enforcement). Keep hostname and certificate verification enabled. If trust validation fails, stop and check the CA chain for the selected pooler.
+3. Review the two SQL files and confirm the target and approval. The project owner reports completing both SQL files. Do not repeat them.
+
+### Automated handoff after provisioning
+
+The project owner has confirmed the hosted migration and login. Do not repeat those steps. The local ignored secrets/setup.json supplies host and ref only. The one-time scripts/setup_hosted.py prompts through a masked local window, verifies TLS and role flags, uses libpq password management with SCRAM, then atomically replaces the root .env. It refuses existing configuration. If interrupted, preserve .env.pending for recovery and do not repeat the password change blindly. Never paste credentials into chat.
+
+The scripts/verify_hosted.py check uses only the restricted URI. It keeps a stable synthetic run ID under secrets/ and retains the two synthetic enquiries. The check captures backend output in memory and checks selected sensitive values. It does not inspect Supabase infrastructure logs.
+
+### Manual provisioning reference for a fresh project only
+
+1. In the selected project's SQL Editor use a new query as postgres. Run the entire 001 file once. If any error occurs, stop. Check the target and privileges without deleting anything.
+2. In a second new query run the complete 002 file once. This creates an inheriting login with no password and grants the backend group. It owns no schema or tables. Do not add grants to anon, authenticated or service_role.
+3. Set its password privately using local psql. Generate a random 40+ character alphanumeric password in a password manager. Replace HOST and REF with the exact values from Connect. Run from the repository root in PowerShell. The first hidden prompt takes the project database administrator password. At the psql prompt execute the two following commands. Enter the new application password twice when prompted. Never put passwords in SQL Editor history or command arguments.
+
+```powershell
+$env:PGSSLMODE = 'verify-full'
+$env:PGSSLROOTCERT = (Resolve-Path .\secrets\supabase.crt).Path
+& 'C:\Program Files\PostgreSQL\19\bin\psql.exe' -X -W -h HOST -p 5432 -U postgres.REF -d postgres
+```
+
+```text
+\password leadpilot_app
+\q
+```
+
+4. In the **root .env** retain the generated API key, change LEADPILOT_ENV to hosted and replace the commented DATABASE_URL line with the following template filled in locally. Use the restricted password only. Percent-encode any reserved characters offline. Use the absolute CA path with forward slashes. Clear stale process overrides before starting a new backend process.
+
+```dotenv
+LEADPILOT_ENV=hosted
+DATABASE_URL=postgresql://leadpilot_app.REF:APP_PASSWORD@HOST:5432/postgres?sslmode=verify-full&sslrootcert=C:/path/to/LeadPilot_AI/secrets/supabase.crt
+```
+
+5. Use only this restricted URI for verification. Check current role, membership, absence of elevated privileges, schema and ten tables, constraints, valid indexes, RLS and effective grants. Run a transaction-scoped advisory lock probe. Start FastAPI with access logging disabled. Check health and authenticated reads. Send one synthetic Instagram event, a website event with matching email, then replay Instagram. Check one matching lead, two distinct messages and events, restart and repeat reads. Inspect captured application logs for secret or contact leakage without displaying raw logs. Keep synthetic records. Do not run database integration tests against this database.
+
+### Verification status
+
+Phase 2 verified an isolated local PostgreSQL 19 cluster. A password-free TLS 1.3 handshake verified the selected pooler hostname and project CA. Catalog checks passed on the isolated local cluster. Hosted verification passed separately using the restricted login. All ten tables had active RLS and the expected backend policy, effective table and update privileges matched the migration, and the checks found validated constraints, key uniqueness, 31 valid indexes and a working transaction advisory lock. HTTP returned 201 for Instagram, 201 for a website match and 200 for replay. After restarting FastAPI, the same lead, two messages and two activities remained. A direct query confirmed one matching lead and two events from distinct sources. Health returned 200 and unauthenticated CRM access returned 401 on both starts. Neither captured application log contained the tested secrets or synthetic identifiers. Provider logs were outside the scope of this check. TEST_DATABASE_URL is process-only and reserved for a separate disposable local database.

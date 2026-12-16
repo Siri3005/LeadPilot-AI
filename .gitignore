@@ -1,8 +1,16 @@
 # Secrets and local configuration
-.env
-.env.*
-!.env.example
 .envrc
+.pgpass
+pgpass.conf
+.pg_service.conf
+pg_service.conf
+*.crt
+*.p8
+*.jks
+*.secret
+*.secrets.*
+.env*
+!.env.example
 *.pem
 *.key
 *.p12

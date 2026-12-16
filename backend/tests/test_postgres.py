@@ -5,6 +5,7 @@ from uuid import uuid4
 
 import psycopg
 import pytest
+from psycopg.conninfo import conninfo_to_dict
 
 from app.models.domain import Activity, HumanReview, Lead, Message, Status, WebhookEvent
 from app.repositories.postgres import PostgresRepository
@@ -13,6 +14,12 @@ from app.services.intake import EventConflict, ingest
 from app.services.status import transition
 
 URL = os.getenv("TEST_DATABASE_URL")
+if URL:
+    options = conninfo_to_dict(URL)
+    if (options.get("host") not in {"127.0.0.1", "localhost", "::1"}
+            or {"hostaddr", "service"} & options.keys()
+            or URL == os.getenv("DATABASE_URL")):
+        pytest.skip("Integration tests require a separate local database", allow_module_level=True)
 pytestmark = pytest.mark.skipif(not URL, reason="No isolated TEST_DATABASE_URL")
 
 

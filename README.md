@@ -4,6 +4,10 @@ Prewise 48-hour AI Engineer evaluation. The goal is to turn Instagram and websit
 
 **Phase 2** provides authenticated simulated ingestion, CRM reads, identity resolution, audit history, status rules and transactional PostgreSQL or in-memory storage. The independent React starter does not query the API. No real provider, AI qualification, outreach, booking, dashboard or deployment is included.
 
+## Phase 2.5 hosted setup
+
+Hosted verification passed on LeadPilot-AI using the restricted application login and TLS hostname verification. The current local .env targets hosted storage. Do not repeat provisioning. Follow the [Supabase runbook](docs/architecture/database.md#supabase-setup). Never use an administrator connection in the application. With the restricted root .env configured, start from backend using `..\.venv\Scripts\python.exe -m uvicorn app.main:app --no-access-log`. The local walkthrough below writes synthetic data and is for memory mode only.
+
 ## Local setup
 
 Tested toolchain on Windows with Python 3.13, Node.js 24, npm 11 and Git. Run from the repository root in PowerShell.
@@ -14,9 +18,9 @@ python -m venv .venv
 npm.cmd ci --prefix frontend
 ```
 
-The Python snapshot includes test dependencies. See .env.example for backend process variables. No dotenv file is loaded. Leave DATABASE_URL unset for local memory mode. Outside development set LEADPILOT_ENV and configure PostgreSQL. Never put credentials in client code or VITE_ variables.
+The Python snapshot includes test dependencies. See .env.example for backend process variables. The backend loads LEADPILOT_ENV, LEADPILOT_API_KEY and DATABASE_URL from the repository root .env using python-dotenv without interpolation. Process variables win. For a fresh checkout copy .env.example to .env and replace the key placeholder privately with at least 32 random characters. Leave DATABASE_URL unset for local memory mode. Outside development set LEADPILOT_ENV and configure PostgreSQL. Never put credentials in client code or VITE_ variables.
 
-Generate a temporary development key and start the API. Keep the key in this terminal and use it for the examples after starting Uvicorn as a background job or in a child process.
+For the memory walkthrough only, use a separate checkout without a hosted .env or DATABASE_URL process variable. The temporary process key below does not change database selection. Keep the key in this terminal and use it for the examples after starting Uvicorn as a background job or in a child process.
 
 ```powershell
 cd backend
