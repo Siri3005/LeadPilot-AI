@@ -1,0 +1,9 @@
+{
+  "message_id": "ig-002",
+  "sender_id": "demo-42",
+  "display_name": "  Demo   One ",
+  "email": "One@Example.com",
+  "text": "STOP",
+  "timestamp": "2026-12-16T11:00:00+05:30",
+  "opt_out": true
+}

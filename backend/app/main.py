@@ -1,9 +1,49 @@
-from fastapi import FastAPI
+import os
 
-app = FastAPI(title="LeadPilot AI")
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+from app.api.routes import router
+from app.repositories.postgres import PostgresRepository
+from app.repositories.store import MemoryRepository, Repository, Unavailable
+from app.services.intake import EventConflict
 
 
-@app.get("/health")
-def health_check() -> dict[str, str]:
-    """Report process liveness independently of external services."""
-    return {"status": "ok"}
+def configured_repository() -> Repository:
+    if "DATABASE_URL" in os.environ:
+        url = os.environ["DATABASE_URL"].strip()
+        if not url:
+            raise RuntimeError("DATABASE_URL cannot be empty")
+        return PostgresRepository(url)
+    if os.getenv("LEADPILOT_ENV", "development") != "development":
+        raise RuntimeError("DATABASE_URL required outside development")
+    return MemoryRepository()
+
+
+def create_app(repo: Repository | None = None) -> FastAPI:
+    api = FastAPI(title="LeadPilot AI")
+    api.state.repository = repo if repo is not None else configured_repository()
+    api.include_router(router)
+
+    @api.get("/health")
+    def health_check() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @api.exception_handler(RequestValidationError)
+    async def invalid(_: Request, exc: RequestValidationError) -> JSONResponse:
+        errors = [{"field": e["loc"][:2], "type": e["type"]} for e in exc.errors()]
+        return JSONResponse({"detail": errors}, status_code=422)
+
+    @api.exception_handler(Unavailable)
+    async def unavailable(_: Request, exc: Unavailable) -> JSONResponse:
+        return JSONResponse({"detail": "Storage unavailable. Retry the same event."}, status_code=503)
+
+    @api.exception_handler(EventConflict)
+    async def conflict(_: Request, exc: EventConflict) -> JSONResponse:
+        return JSONResponse({"detail": "Event ID already used with different content"}, status_code=409)
+
+    return api
+
+
+app = create_app()

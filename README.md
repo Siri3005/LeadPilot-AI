@@ -2,7 +2,7 @@
 
 Prewise 48-hour AI Engineer evaluation. The goal is to turn Instagram and website enquiries into qualified CRM leads, follow-ups and consultation bookings with human oversight.
 
-**Phase 1** provides a FastAPI liveness probe and a standalone React development screen. The screen does not query the API. No external accounts or credentials are needed.
+**Phase 2** provides authenticated simulated ingestion, CRM reads, identity resolution, audit history, status rules and transactional PostgreSQL or in-memory storage. The independent React starter does not query the API. No real provider, AI qualification, outreach, booking, dashboard or deployment is included.
 
 ## Local setup
 
@@ -14,13 +14,14 @@ python -m venv .venv
 npm.cmd ci --prefix frontend
 ```
 
-The Python snapshot includes test dependencies. If needed later, copy .env.example to .env locally. Phase 1 does not load it. Never put credentials in client code or VITE_ variables.
+The Python snapshot includes test dependencies. See .env.example for backend process variables. No dotenv file is loaded. Leave DATABASE_URL unset for local memory mode. Outside development set LEADPILOT_ENV and configure PostgreSQL. Never put credentials in client code or VITE_ variables.
 
-Start the API in one terminal.
+Generate a temporary development key and start the API. Keep the key in this terminal and use it for the examples after starting Uvicorn as a background job or in a child process.
 
 ```powershell
 cd backend
-..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+$env:LEADPILOT_API_KEY = [guid]::NewGuid().ToString("N")
+$server = Start-Process ..\.venv\Scripts\python.exe -ArgumentList "-m uvicorn app.main:app --no-access-log" -WindowStyle Hidden -PassThru
 ```
 
 Open [health](http://127.0.0.1:8000/health) for HTTP 200 and `{"status":"ok"}`. This checks process liveness only. [API docs](http://127.0.0.1:8000/docs) are available locally.
@@ -32,7 +33,7 @@ cd frontend
 npm.cmd run dev -- --host 127.0.0.1
 ```
 
-Open the printed URL, normally [localhost](http://127.0.0.1:5173). Stop each server with Ctrl+C.
+Open the printed URL, normally [localhost](http://127.0.0.1:5173). Stop Vite with Ctrl+C. Stop the API in its original shell with Stop-Process -Id $server.Id.
 
 ## Checks from the root
 
@@ -44,7 +45,7 @@ npm.cmd --prefix frontend run lint
 npm.cmd --prefix frontend run build
 ```
 
-## Proposed architecture
+## Implemented intake and proposed architecture
 
 1. Channel adapters in API routes normalize Instagram and web events into Pydantic schemas. Deduplicate by source and event ID before processing.
 2. LangGraph workflows coordinate Gemini extraction with versioned prompts. Preserve unknown fields. Validate model output before it enters application logic.
@@ -53,3 +54,40 @@ npm.cmd --prefix frontend run build
 5. React, TypeScript and Tailwind CSS will provide the operator interface. Evaluate prompt versions on synthetic fixtures with Pandas and scikit-learn.
 
 Only install integration dependencies when their phase is approved. See [roadmap](ROADMAP.md), [engineering instructions](AGENTS.md) and [AI usage](AI_ASSISTANCE.md).
+
+## Local API walkthrough
+
+Use synthetic data only. In the backend terminal after startup, run the following. The server and client share the same temporary X-API-Key (minimum 32 characters). Keep this simulator on loopback. Swagger also accepts the key via Authorize.
+
+```powershell
+$base = "http://127.0.0.1:8000/api/v1"
+$headers = @{"X-API-Key"=$env:LEADPILOT_API_KEY}
+function Submit-Example($channel, $sample) {
+    Invoke-RestMethod -Method Post -Uri "$base/webhooks/$channel" -Headers $headers -ContentType "application/json" -InFile "tests/fixtures/$sample.json"
+}
+$first = Submit-Example instagram instagram
+$first
+Submit-Example instagram repeat
+Submit-Example website second_channel
+Invoke-RestMethod "$base/leads" -Headers $headers
+Invoke-RestMethod "$base/leads/$($first.lead_id)" -Headers $headers
+Invoke-RestMethod "$base/leads/$($first.lead_id)/activities" -Headers $headers
+```
+
+| Endpoint under /api/v1 | Response |
+|---|---|
+| POST /webhooks/instagram | message_id, sender_id and text required |
+| POST /webhooks/website | submission_id and message required |
+| GET /leads | Array ordered by creation, limit 1–100 (default 50), offset default 0 |
+| GET /leads/{lead_id} | Lead with messages in receipt order |
+| GET /leads/{lead_id}/activities | Activity array with event references, statuses and correlation IDs |
+
+First delivery returns 201, for example:
+
+```json
+{"lead_id":"b10ffc60-9c6a-44ad-9de0-73b816322084","event_id":"ig-001","correlation_id":"2127032a-c92d-44fe-a46a-01f561511ba6","outcome":"created","duplicate":false}
+```
+
+Replay returns 200 with duplicate=true. The website follow-up returns 201 with outcome linked. For a review case, submit website/website then website/conflict after the walkthrough. The [ten fixtures](backend/tests/fixtures/) are development examples only. Unrecognized leads return 404, changed replay content 409, invalid data 422, invalid key 401 and unavailable storage or missing server key 503.
+
+See [flow diagrams and state rules](docs/architecture/system.md), [decisions and failure modes](docs/architecture/decisions.md) and [ER diagram, dictionary and Supabase setup](docs/architecture/database.md). Database tests require a dedicated TEST_DATABASE_URL. Without it the default suite skips them.
