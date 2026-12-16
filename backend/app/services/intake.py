@@ -1,4 +1,7 @@
 from hashlib import sha256
+from app.guardrails.intake import RISK, STOP
+from app.models.actions import Event
+from app.services.policy import supersede
 from uuid import UUID
 
 from app.models.domain import (
@@ -76,10 +79,20 @@ def ingest(repo: Repository, enquiry: Enquiry) -> Receipt:
         tx.add(Activity(lead_id=lead.id, webhook_id=event.id, correlation_id=event.correlation_id,
                         action="enquiry_received", previous_status=lead.status if outcome == "linked" else None,
                         new_status=lead.status, outcome=outcome))
+        supersede(tx, lead.id)
         if conflict:
+            for candidate in candidates:
+                supersede(tx, candidate)
             tx.add(HumanReview(lead_id=lead.id, webhook_id=event.id,
                                candidates=candidates, reason="identity_conflict"))
             lead = change(tx, lead, Status.HUMAN_REVIEW, event)
-        if enquiry.opt_out and lead.status != Status.OPTED_OUT:
-            change(tx, lead, Status.OPTED_OUT, event)
+        if enquiry.opt_out or STOP.search(enquiry.content):
+            if lead.status != Status.OPTED_OUT:
+                change(tx, lead, Status.OPTED_OUT, event)
+            tx.add(Event(lead_id=lead.id, correlation_id=event.correlation_id, event="consent",
+                         details={"marketing":False,"source":enquiry.source.value,"opt_out":True}))
+        elif RISK.search(enquiry.content) and not conflict and lead.status != Status.OPTED_OUT:
+            tx.add(HumanReview(lead_id=lead.id, webhook_id=event.id, candidates=[], reason="sensitive_input"))
+            if lead.status != Status.HUMAN_REVIEW:
+                change(tx, lead, Status.HUMAN_REVIEW, event)
         return receipt(event)

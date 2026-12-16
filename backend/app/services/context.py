@@ -3,6 +3,7 @@ from hashlib import sha256
 from uuid import UUID
 
 from app.guardrails.intake import EMAIL, PHONE, redact
+from app.models.actions import Event
 from app.models.domain import HumanReview, Lead, Message
 from app.repositories.store import Session
 from app.schemas.intake import normalize_email, normalize_phone
@@ -15,9 +16,14 @@ def snapshot(tx: Session, lead_id: UUID) -> dict:
         raise LookupError("Lead not found")
     lead = rows[0]
     messages = tx.find(Message, lead_id=lead_id)
+    resumed = tx.find(Event,lead_id=lead_id,event="resumed")
+    if resumed:
+        messages = [m for m in messages if m.created_at > resumed[-1].created_at]
     if not messages:
         raise LookupError("No messages")
-    revision = sha256(b"".join(m.id.bytes for m in messages)).hexdigest()
+    overrides = tx.find(Event,lead_id=lead_id,event="requalify")
+    override = overrides[-1] if overrides and overrides[-1].created_at > messages[-1].created_at else None
+    revision = sha256(b"".join(m.id.bytes for m in messages) + (override.id.bytes if override else b"")).hexdigest()
     history = tx.find(Run, lead_id=lead_id)
     reviews = [r for r in tx.find(HumanReview, status="open")
                if r.lead_id == lead_id or lead_id in r.candidates]
@@ -28,11 +34,11 @@ def snapshot(tx: Session, lead_id: UUID) -> dict:
     if cached:
         if lead.opted_out_at and cached.data.route != "suppress":
             revision = sha256((revision + ":suppressed").encode()).hexdigest()
-        elif (reviews or lead.status in {"HUMAN_REVIEW", "HANDED_OVER", "CLOSED",
-                                         "BOOKING_PENDING", "MEETING_BOOKED", "FOLLOW_UP_SENT"}):
+        elif (reviews or lead.status in {"HUMAN_REVIEW", "HANDED_OVER", "CLOSED"}):
             if cached.data.route not in {"review", "suppress", "error"}:
                 revision = sha256((revision + ":blocked").encode()).hexdigest()
     return dict(lead=lead, messages=messages, revision=revision, reviews=reviews,
+                correction=override.details["patch"] if override else {},
                 previous=previous, cached=next((r for r in history if r.revision == revision), None))
 
 
@@ -93,7 +99,11 @@ def reconcile(state: dict, result: Extraction) -> dict:
         values[field] = value
     if new.get("consultation") and new.get("intent") == "low":
         conflicts.add("intent")
+    for field, value in state.get("correction", {}).items():
+        values[field] = value
+        conflicts.discard(field)
     values.pop("missing_critical_fields", None)
     evidence = [e for e in prior.data.evidence if e.field not in new] if prior else []
-    return dict(facts=Facts(**values), conflicts=sorted(conflicts), ambiguous=result.ambiguous,
+    corrected = state.get("correction", {})
+    return dict(facts=Facts(**values), conflicts=sorted(conflicts), ambiguous=[x for x in result.ambiguous if x not in corrected],
                 updated=result.updated, evidence=evidence + result.evidence, risks=result.risks)

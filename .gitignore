@@ -56,3 +56,7 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+AI_Engineer_Assignment_Lead_Automation_Candidate.*
+*oauth*.json
+*token*.json
+google-client.json

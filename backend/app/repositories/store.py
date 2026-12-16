@@ -3,10 +3,11 @@ from threading import RLock
 from typing import Iterator, Protocol, TypeVar
 from uuid import UUID
 
+from app.models.actions import Action, Appointment, Event
 from app.schemas.qualification import Run
 from app.models.domain import ErrorRecord, Activity, HumanReview, Identity, Lead, Message, Record, WebhookEvent
 
-TABLES = {Run: "qualification_runs", ErrorRecord: "error_queue", Lead: "leads", Identity: "lead_identities", Message: "messages",
+TABLES = {Action: "follow_ups", Appointment: "meetings", Event: "action_events", Run: "qualification_runs", ErrorRecord: "error_queue", Lead: "leads", Identity: "lead_identities", Message: "messages",
           Activity: "activity_logs", WebhookEvent: "webhook_events", HumanReview: "human_reviews"}
 T = TypeVar("T", bound=Record)
 
@@ -19,7 +20,7 @@ class Session(Protocol):
     def find(self, model: type[T], *, limit: int | None = None, offset: int = 0,
              **filters: object) -> list[T]: ...
     def add(self, record: Record) -> None: ...
-    def update(self, lead: Lead) -> None: ...
+    def update(self, lead: Lead | Action | Appointment | HumanReview) -> None: ...
 
 
 class Repository(Protocol):
@@ -40,7 +41,7 @@ class MemorySession:
     def add(self, record: Record) -> None:
         self.rows[record.id] = record
 
-    def update(self, lead: Lead) -> None:
+    def update(self, lead: Lead | Action | Appointment | HumanReview) -> None:
         self.rows[lead.id] = lead
 
 

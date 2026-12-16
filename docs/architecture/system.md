@@ -82,3 +82,7 @@ Every accepted change and its previous/new status share a transaction. OPTED_OUT
 | CLOSED | No additional edges |
 
 Transitions are internal. They do not dispatch, schedule or assign work. The [Phase 3 worker](qualification.md) extracts evidence, applies Python policy and queues uncertain or sensitive cases for review. Future operators must resolve provider failures after bounded retries.
+
+## Phase 4 amendments
+
+The [action workflow](actions.md) implements the formerly planned post-qualification paths. Manual review may transition to PARKED or QUALIFYING under controlled resolution. A cancelled booked meeting may transition to PARKED. Ordinary transitions out of OPTED_OUT remain forbidden. Only an audited affirmative preference can restore PARKED and a new enquiry is required. See [operator API](actions-api.md).

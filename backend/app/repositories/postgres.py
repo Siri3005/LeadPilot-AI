@@ -6,7 +6,8 @@ from psycopg import sql
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-from app.models.domain import Lead, Record
+from app.models.domain import HumanReview, Lead, Record
+from app.models.actions import Action, Appointment
 from app.repositories.store import TABLES, Session, T, Unavailable
 
 
@@ -36,7 +37,22 @@ class PostgresSession:
         values = [Jsonb(v) if isinstance(v, (dict, list)) else v for v in data.values()]
         self.db.execute(query, values)
 
-    def update(self, lead: Lead) -> None:
+    def update(self, lead: Lead | Action | Appointment | HumanReview) -> None:
+        if isinstance(lead, Action):
+            self.db.execute(
+                "UPDATE leadpilot.follow_ups SET status=%s,state=%s,due_at=%s,attempts=%s,"
+                "lease_until=%s,payload=%s WHERE id=%s",
+                (lead.status, lead.state, lead.due_at, lead.attempts, lead.lease_until,
+                 Jsonb(lead.payload), lead.id))
+            return
+        if isinstance(lead, Appointment):
+            self.db.execute("UPDATE leadpilot.meetings SET status=%s,starts_at=%s,details=%s WHERE id=%s",
+                            (lead.status, lead.starts_at, Jsonb(lead.details), lead.id))
+            return
+        if isinstance(lead, HumanReview):
+            self.db.execute("UPDATE leadpilot.human_reviews SET status=%s,owner=%s WHERE id=%s",
+                            (lead.status, lead.owner, lead.id))
+            return
         self.db.execute(
             "UPDATE leadpilot.leads SET contact=%s,status=%s,opted_out_at=%s,updated_at=%s WHERE id=%s",
             (Jsonb(lead.contact.model_dump()), lead.status.value, lead.opted_out_at,

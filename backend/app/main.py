@@ -5,6 +5,10 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.api.routes import router
+from app.api.actions import router as actions_router
+from app.services.calendar import configured_calendar
+from app.services.communication import GeminiWriter
+from app.models.actions import Denied
 from app.api.qualification import router as qualification_router
 from app.core.config import load_local_config, validate_database_url
 from app.repositories.postgres import PostgresRepository
@@ -31,6 +35,9 @@ def create_app(repo: Repository | None = None) -> FastAPI:
         raise RuntimeError("Unsupported prompt version")
     api = FastAPI(title="LeadPilot AI")
     api.state.repository = repo if repo is not None else configured_repository()
+    api.state.calendar = configured_calendar()
+    api.state.writer = GeminiWriter()
+    api.include_router(actions_router)
     api.include_router(router)
     api.include_router(qualification_router)
 
@@ -42,6 +49,10 @@ def create_app(repo: Repository | None = None) -> FastAPI:
     async def invalid(_: Request, exc: RequestValidationError) -> JSONResponse:
         errors = [{"field": e["loc"][:2], "type": e["type"]} for e in exc.errors()]
         return JSONResponse({"detail": errors}, status_code=422)
+
+    @api.exception_handler(Denied)
+    async def denied(_: Request, exc: Denied) -> JSONResponse:
+        return JSONResponse({"detail":"Action blocked or no longer current"},status_code=409)
 
     @api.exception_handler(Unavailable)
     async def unavailable(_: Request, exc: Unavailable) -> JSONResponse:

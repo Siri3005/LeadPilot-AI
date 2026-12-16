@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 from app.core.config import SETTINGS, validate_database_url
 
 logging.disable(logging.CRITICAL)
-ACTIVE = {"leads", "lead_identities", "messages", "activity_logs", "webhook_events", "human_reviews"}
+ACTIVE = {"leads", "lead_identities", "messages", "activity_logs", "webhook_events", "human_reviews", "follow_ups", "meetings", "action_events"}
 ALL = ACTIVE | {"qualification_runs", "follow_ups", "meetings", "error_queue"}
 
 
@@ -56,9 +56,14 @@ def check_tables(db: psycopg.Connection) -> None:
                 AND NOT attisdropped AND has_column_privilege(c.oid,attnum,'UPDATE'))
         FROM pg_class c WHERE relnamespace='leadpilot'::regnamespace AND relkind='r'
     """).fetchall()
-    check({r[0] for r in rows} == ALL, "all ten tables")
+    check({r[0] for r in rows} == ALL, "all eleven tables")
     for name, rls, policy, read, insert, elevated, columns in rows:
-        expected = {"contact","status","opted_out_at","updated_at"} if name == "leads" else set()
+        expected = {
+            "leads": {"contact","status","opted_out_at","updated_at"},
+            "meetings": {"starts_at","status","details"},
+            "follow_ups": {"status","state","due_at","attempts","lease_until","payload"},
+            "human_reviews": {"status","owner"},
+        }.get(name,set())
         check(rls and policy and read == (name in ACTIVE | {"qualification_runs"}) and insert == (name in ACTIVE | {"qualification_runs", "error_queue"})
               and not elevated and set(columns) == expected, name + " RLS and grants")
     constraints = db.execute("""

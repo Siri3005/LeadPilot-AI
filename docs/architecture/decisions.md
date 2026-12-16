@@ -25,3 +25,7 @@ Use committed messages as the durable inbox and immutable runs as completion rec
 ## 006 · Evidence and commercial policy
 
 Gemini extracts typed facts and literal evidence. Python validates quotes and numeric amounts, computes completeness and scores, and owns consent, routing and transitions. Clarifications use deterministic short templates. This keeps score manipulation outside the model contract. Review outcomes keep original CRM identities intact. Historical proposals are evidence only, never scheduled actions. Model outputs can still be semantically incorrect. Evaluate the two prompts independently before making a quality comparison.
+
+## 007 · Durable actions and simulation
+
+Reuse follow_ups as the durable action queue, meetings for reservations and a separate append-only event table for audit, consent and outbound messages. This prevents outbound text entering model history as customer evidence. Use a separate policy and execution layer after the LangGraph decision to keep external work outside qualification. A scheduled job is not a receipt. Simulated delivery writes are transactional. External booking uses stable IDs and lookup before repeat writes, with an explicit unknown outcome. Keep the globally serialized database write path for this workload. Production-scale concurrency would require per-lead locks, queue pagination and additional provider reconciliation.

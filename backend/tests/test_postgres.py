@@ -83,3 +83,28 @@ def test_qualification_persistence_and_null_grade():
     assert qualify(PostgresRepository(URL), lead, MockProvider()) == first
     with repo.transaction() as tx:
         assert len(tx.find(Run, lead_id=lead)) == 1
+
+
+def test_action_lease_on_postgres():
+    from app.agents.extraction import MockProvider
+    from app.models.actions import Action, Event
+    from app.services.calendar import SimulatedCalendar
+    from app.services.communication import GeminiWriter
+    from app.services.execution import claim, execute
+    from app.workflows.qualification import qualify
+    from datetime import timedelta
+
+    repo = PostgresRepository(URL)
+    lead = ingest(repo, Website(submission_id=uuid4().hex, message="website").enquiry()).lead_id
+    response = ('{"facts":{"service_requirement":"website"},"evidence":'
+                '[{"field":"service_requirement","quote":"website","basis":"explicit"}],'
+                '"ambiguous":[],"updated":[],"conflicts":[],"risks":[]}')
+    qualify(repo, lead, MockProvider(response))
+    with repo.transaction() as tx:
+        a, = tx.find(Action,lead_id=lead,kind="clarify")
+    with ThreadPoolExecutor(2) as pool:
+        assert sum(pool.map(lambda _:claim(repo,a.id,a.due_at)[1],range(2)))==1
+    another=PostgresRepository(URL)
+    assert execute(another,a.id,SimulatedCalendar(),GeminiWriter(),a.due_at+timedelta(minutes=2)).state=="completed"
+    with another.transaction() as tx:
+        assert len(tx.find(Event,lead_id=lead,event="delivered"))==1

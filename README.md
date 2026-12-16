@@ -2,7 +2,7 @@
 
 Prewise 48-hour AI Engineer evaluation. The goal is to turn Instagram and website enquiries into qualified CRM leads, follow-ups and consultation bookings with human oversight.
 
-**Phase 3** adds Gemini structured extraction, LangGraph orchestration, deterministic scoring, human review and proposed clarification to the persistent CRM. The React starter remains independent. No messaging, booking or deployment is implemented.
+**Phase 4** adds durable actions, consent, simulated Instagram and website delivery, operator handover and calendar booking. Hosted Supabase workflows were exercised with a simulated calendar. Real Google Meet verification is pending OAuth and explicit first-event approval. The React starter is unchanged.
 
 ## Phase 2.5 hosted setup
 
@@ -100,7 +100,7 @@ See [flow diagrams and state rules](docs/architecture/system.md), [decisions and
 
 Python 3.13 was exercised with google-genai 3.10.0 and LangGraph 1.3.3. The default [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite) supports structured outputs. Override GEMINI_MODEL in the ignored root .env. PROMPT_VERSION defaults to v2. The masked local scripts/setup_gemini.py dialog installs GEMINI_API_KEY without echo. Restart the backend after changes. The optional mock is injected only in tests. Never put a key in React, shell arguments or a fixture.
 
-Migration [003](database/migrations/003_qualification.sql) has already run on LeadPilot-AI. Do not repeat it. For new databases apply it after 001 and role setup. See the [workflow](docs/architecture/qualification.md), [rubric](docs/product/scoring.md), [prompt pack](prompts/README.md) and [decisions](docs/architecture/decisions.md).
+Migration [003](database/migrations/003_qualification.sql) has already run on LeadPilot-AI. Do not repeat it. For new databases apply it after 001 and role setup, then apply 004_actions.sql before starting this version. See the [workflow](docs/architecture/qualification.md), [rubric](docs/product/scoring.md), [prompt pack](prompts/README.md) and [decisions](docs/architecture/decisions.md).
 
 ### Authenticated examples
 
@@ -132,4 +132,23 @@ Unconfigured Gemini returns 503 on trigger. Missing lead or current run returns 
 
 ### Verification boundaries
 
-Offline pytest uses mock replies. Database tests require an explicitly configured local disposable TEST_DATABASE_URL with migration 003. LIVE_GEMINI=1 opts into tests/test_live_gemini.py for one synthetic provider request. The separate scripts/verify_qualification.py uses the approved target, persists a synthetic enquiry and checks idempotency via a new repository. It is not part of pytest. The local ignored secrets/qualification-scored.id keeps retries on the same conversation. A cached replay does not measure new model performance.
+Offline pytest uses mock replies. Database tests require an explicitly configured local disposable TEST_DATABASE_URL with migration 003. LIVE_GEMINI=1 opts into tests/test_live_gemini.py for a single-call synthetic extraction and a separate bounded graph smoke test. The separate scripts/verify_qualification.py uses the approved target, persists a synthetic enquiry and checks idempotency via a new repository. It is not part of pytest. The local ignored secrets/qualification-scored.id keeps retries on the same conversation. A cached replay does not measure new model performance.
+
+## Phase 4 operations
+
+Read the [assignment matrix](docs/product/requirements.md), [action diagrams and policy](docs/architecture/actions.md), [API and recovery runbook](docs/architecture/actions-api.md) and [Google Calendar setup](docs/architecture/calendar.md). Migration 004 has already been applied to LeadPilot-AI. Do not repeat it.
+
+Use a separate random OPERATOR_KEY of at least 32 characters and stable OPERATOR_ID UUID in the ignored root .env. Both are provisioned locally on this workstation. The API and operator headers are separate in Swagger. Never put either key in frontend code. Default to CALENDAR_PROVIDER=simulated and GOOGLE_EVENT_APPROVED=no. The two chat channels log simulated deliveries only.
+
+From backend, run the API and worker in separate terminals:
+
+```powershell
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --no-access-log
+..\.venv\Scripts\python.exe -m app.worker --loop
+```
+
+Alternatively, from the repository root use `.\scripts\dev.ps1` after checking your target. This starts the backend and worker, not the frontend. The hosted worker can process historical pending leads and incur Gemini usage. Use only synthetic conversations. No permanent scheduler is installed.
+
+Assumptions for this evaluation include up to two clarification questions, conservative parking after 72 hours of silence, two permission-based follow-ups at 24 and 72 hours, and Cold parking unless explicitly enabled. This limits pressure on customers and separates missing facts from disinterest. The [scoring policy](docs/product/scoring.md) weights service fit, budget readiness, urgency and buying intent because they affect feasibility and near-term demand. These are uncalibrated design choices.
+
+For isolated PostgreSQL tests apply migrations 001, 003 and 004 and grant the test login the backend group. The action verifier uses the isolated local target by default. Its --hosted mode writes synthetic records and uses Gemini for constrained copy. It never selects a real calendar. See the action runbook for verification boundaries.

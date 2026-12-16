@@ -9,13 +9,15 @@ from langsmith import tracing_context
 from app.agents.extraction import Provider, Temporary
 from app.guardrails.intake import RISK, STOP
 from app.models.domain import ErrorRecord, HumanReview, Status as S, WebhookEvent
+from app.models.actions import Event
 from app.repositories.store import Repository
 from app.schemas.qualification import Decision, Extraction, Facts, Run
 from app.services.context import context, reconcile, snapshot
 from app.services.scoring import QUESTIONS, confidence, missing, score
 from app.services.status import change
+from app.services.policy import plan
 
-ELIGIBLE = {S.NEW, S.QUALIFYING, S.AWAITING_CLARIFICATION, S.SCORED, S.PARKED}
+ELIGIBLE = {S.NEW, S.QUALIFYING, S.AWAITING_CLARIFICATION, S.SCORED, S.PARKED, S.FOLLOW_UP_SENT}
 
 
 class Stale(Exception):
@@ -116,14 +118,19 @@ def qualify(repo: Repository, lead_id: UUID, provider: Provider, version: str | 
             if decision == "suppress":
                 if lead.status != S.OPTED_OUT:
                     change(tx, lead, S.OPTED_OUT, event)
+                    tx.add(Event(lead_id=lead_id,event="consent",correlation_id=event.correlation_id,
+                                 details={"source":"qualification","opt_out":True,"marketing":False}))
             elif decision in {"review", "error"}:
                 if decision == "error":
                     tx.add(ErrorRecord(lead_id=lead_id, correlation_id=event.correlation_id,
                                        code="qualification_failed", attempts=s["attempts"]))
-                if not tx.find(HumanReview, webhook_id=event.id):
+                existing = tx.find(HumanReview, webhook_id=event.id)
+                if existing and existing[0].status == "resolved" and lead.status == S.QUALIFYING:
+                    tx.update(existing[0].model_copy(update={"status":"open","owner":None}))
+                if not existing:
                     tx.add(HumanReview(lead_id=lead_id, webhook_id=event.id,
                                        candidates=[], reason=s["reason"]))
-                if lead.status in ELIGIBLE:
+                if lead.status in ELIGIBLE and not (existing and existing[0].status=="resolved" and lead.status==S.PARKED):
                     change(tx, lead, S.HUMAN_REVIEW, event)
             else:
                 if lead.status != S.QUALIFYING:
@@ -141,6 +148,7 @@ def qualify(repo: Repository, lead_id: UUID, provider: Provider, version: str | 
             run = Run(lead_id=lead_id, revision=s["revision"], data=data,
                       confidence=s.get("confidence", 0), score=s.get("score"))
             tx.add(run)
+            plan(tx, run)
             return dict(s, run=run)
 
     graph = StateGraph(dict)
