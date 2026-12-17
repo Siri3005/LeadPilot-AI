@@ -11,7 +11,7 @@ Paths under app refer to backend/app. Tests are in backend/tests. Status reflect
 | CRM fields, source, owner, timestamps, history | Implemented, owner optional | database/migrations/001_intake.sql, 003_qualification.sql, 004_actions.sql | test_postgres.py, scripts/verify_actions.py | Production operator directory |
 | Enforced lead transitions | Implemented | app/services/status.py, handover.py | test_ingestion.py, test_actions.py | More multi-user workflows |
 | Grade, reasons and confidence | Partial | app/services/scoring.py, docs/product/scoring.md | test_qualification.py | Blocked leads can remain ungraded. No-reply grade is provisional in audit. Validate thresholds |
-| Hot consultation conversation and Meet | Simulation verified, real API unverified | app/services/booking.py, calendar.py | test_actions.py, scripts/verify_actions.py | OAuth, approval and actual Meet check |
+| Hot consultation conversation and Meet | Real Google Calendar and Meet verified, chat simulated | app/services/booking.py, calendar.py | scripts/verify_google_booking.py and scripts/audit_google_booking.py verified one hosted booking, replay and cancellation | No call participation or invitations tested |
 | Warm personalized follow-ups | Implemented with explicit consent | app/services/communication.py, policy.py | Hosted Gemini selection, simulated delivery, template tests | Evaluate copy quality |
 | Cold nurture or park | Implemented | policy.py, execution.py | test_cold_and_nurture and hosted park | Confirm business cadence |
 | Clarify one or two fields, handle silence | Implemented | app/services/scoring.py, execution.py | test_clarification, test_stale_offer_and_unanswered_clarification | Evaluate provisional scoring |

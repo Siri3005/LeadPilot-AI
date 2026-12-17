@@ -37,3 +37,9 @@ Hosted synthetic cases used deterministic extraction fixtures, the real graph an
 An early test exposed a cap incorrectly blocking rescheduling. The fix separates requested meeting changes from automated outreach. Delayed Warm steps also retain their spacing. A live one-shot extraction failed strict evidence validation during regression testing. The strict check remains and a separate production-graph smoke exercises bounded retries. OAuth credentials and real Meet approval were unavailable. No invitations, real messages, deployment, remote push, dashboard or final evaluation set were produced.
 
 Final isolated suite passed 85 tests with two opt-in live tests skipped. Separate live run had one transient single-call failure and one production graph success after two attempts (clarification). Frontend lint, build and Python dependency checks passed.
+
+## Phase 4.5 · December 17, 2026 · OpenAI Codex
+
+Codex resumed the approved Google Calendar test without repeating OAuth. The owner authorized the dedicated calendar, one 30-minute synthetic meeting, a Meet conference and cancellation. Read-only checks found no prior event or CRM attempt in that window. Codex added provider identity, attendee and video URL checks, a scoped booking verifier, a read-only audit and regression tests. No migration was applied.
+
+Google and hosted Supabase verified one booking, a provider-issued Meet URL, idempotent replay, cancellation and retained audit history. The qualification fixture was deterministic. Both customer communications were simulated. No invitations or call participation occurred. The isolated backend suite passed 91 tests with two optional live Gemini tests skipped. The hosted test did not induce a network failure or exercise real rescheduling. Phase 5 was not started.

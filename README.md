@@ -2,7 +2,7 @@
 
 Prewise 48-hour AI Engineer evaluation. The goal is to turn Instagram and website enquiries into qualified CRM leads, follow-ups and consultation bookings with human oversight.
 
-**Phase 4** adds durable actions, consent, simulated Instagram and website delivery, operator handover and calendar booking. Hosted Supabase workflows were exercised with a simulated calendar. Real Google Meet verification is pending OAuth and explicit first-event approval. The React starter is unchanged.
+**Phase 4** adds durable actions, consent, simulated Instagram and website delivery, operator handover and calendar booking. Phase 4.5 verified one real Google Calendar consultation with a provider-issued Meet link on a dedicated calendar. The approved event was cancelled and the CRM history retained. The React starter is unchanged.
 
 ## Phase 2.5 hosted setup
 
@@ -152,3 +152,9 @@ Alternatively, from the repository root use `.\scripts\dev.ps1` after checking y
 Assumptions for this evaluation include up to two clarification questions, conservative parking after 72 hours of silence, two permission-based follow-ups at 24 and 72 hours, and Cold parking unless explicitly enabled. This limits pressure on customers and separates missing facts from disinterest. The [scoring policy](docs/product/scoring.md) weights service fit, budget readiness, urgency and buying intent because they affect feasibility and near-term demand. These are uncalibrated design choices.
 
 For isolated PostgreSQL tests apply migrations 001, 003 and 004 and grant the test login the backend group. The action verifier uses the isolated local target by default. Its --hosted mode writes synthetic records and uses Gemini for constrained copy. It never selects a real calendar. See the action runbook for verification boundaries.
+
+## Phase 4.5 verification
+
+On December 17, 2026, a synthetic website enquiry with deterministic extraction went through the qualification graph, availability, confirmation, real Google booking, duplicate replay and cancellation. The hosted audit showed one meeting, 21 action events and six lead activities. Both chat deliveries were simulated. No attendees were added. The test verified a Google-issued Meet URL without joining a call. Approval was scoped to that test process. The default calendar remains simulated.
+
+Use [the calendar runbook](docs/architecture/calendar.md) for the read-only audit. Do not repeat the write flow without fresh approval.

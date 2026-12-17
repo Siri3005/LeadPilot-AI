@@ -1,6 +1,7 @@
 """Calendar ports. Simulation never returns a Meet link."""
 
 import os
+import re
 from datetime import UTC, datetime, timedelta
 from typing import Protocol
 from urllib.parse import quote
@@ -63,7 +64,7 @@ class GoogleCalendar:
 
         directory = ROOT / "secrets"
         self.calendar = (directory / "calendar-id.txt").read_text().strip()
-        if not self.calendar.endswith("@group.calendar.google.com"):
+        if not re.fullmatch(r"[a-zA-Z0-9_.+-]+@group\.calendar\.google\.com", self.calendar):
             raise Permanent
         credentials = Credentials.from_authorized_user_file(directory / "google-token.json", SCOPES)
         self.session = AuthorizedSession(credentials)
@@ -110,18 +111,37 @@ class GoogleCalendar:
         item = self.request("GET", self.events + "/" + key)
         if not item or item.get("status") == "cancelled":
             return None
-        if item.get("extendedProperties", {}).get("private", {}).get("leadpilot") != key:
+        if (
+            item.get("extendedProperties", {}).get("private", {}).get("leadpilot") != key
+            or item.get("id") != key
+            or item.get("attendees")
+        ):
             raise Permanent
         return self.parse(item)
 
     @staticmethod
     def parse(item):
+        conference = item.get("conferenceData", {})
+        link = item.get("hangoutLink")
+        if not link:
+            link = next(
+                (
+                    p.get("uri")
+                    for p in conference.get("entryPoints", [])
+                    if p.get("entryPointType") == "video"
+                ),
+                None,
+            )
+        if not isinstance(link, str) or not re.fullmatch(
+            r"https://meet\.google\.com/[a-z]{3}-[a-z]{4}-[a-z]{3}", link
+        ):
+            link = None
         return dict(
             event_id=item["id"],
             start=datetime.fromisoformat(item["start"]["dateTime"]),
             end=datetime.fromisoformat(item["end"]["dateTime"]),
             cancelled=False,
-            meet=item.get("hangoutLink"),
+            meet=link,
             conference=item.get("conferenceData", {})
             .get("createRequest", {})
             .get("status", {})
