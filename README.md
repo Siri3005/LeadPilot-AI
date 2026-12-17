@@ -50,6 +50,19 @@ V2 improved routing and extraction of present fields. It cost more, missed two H
 
 ## Run locally
 
+### What a reviewer needs
+
+Start with Demo Sandbox. No account or shared credential is required to inspect the seeded inbox, archived Evaluation Lab, score breakdowns and simulated calendar. The temporary console passphrase is yours to choose. The sandbox resets on restart.
+
+| Optional capability | Supply your own configuration |
+|---|---|
+| Live qualification and Gemini-selected follow-up copy | Gemini API key in the ignored root environment file. Without it, use the archived examples. |
+| Persistent CRM | A separately provisioned PostgreSQL database, restricted login, TLS configuration for hosted use and local API and operator credentials. |
+| Real Google Calendar and Meet | Persistent mode plus a Google Cloud OAuth client, consent, dedicated calendar and explicit write authorization. Follow the [calendar runbook](docs/architecture/calendar.md). No past test approval carries over. |
+| Simulated Instagram, website and outreach | No Meta or messaging-provider credentials. No customer messages are delivered. |
+
+### Installation
+
 Tested on Windows with PowerShell, Git, Python 3.13, Node 24 and npm 11. Use Edge for browser tests. From a fresh checkout run these commands at the repository root.
 
 ```powershell
