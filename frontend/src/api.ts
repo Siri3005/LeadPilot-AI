@@ -40,6 +40,7 @@ export type Lead = {
   marketing: boolean;
   suppressed: boolean;
   run: Decision | null;
+  history: Decision[];
   previous: Decision | null;
   messages: { source: string; text: string; at: string }[];
   jobs: Job[];
@@ -57,6 +58,7 @@ export type Workspace = {
   leads: Lead[];
   system: {
     timestamp: string;
+    mode: string;
     storage: string;
     calendar: string;
     delivery: string;

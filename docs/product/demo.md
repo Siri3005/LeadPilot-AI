@@ -1,13 +1,13 @@
 # Thirty-minute operator walkthrough
 
-Use the [local startup guide](../architecture/console.md). Keep the default isolated workspace and simulated calendar. All enquiries must be synthetic.
+Use the [local startup guide](../architecture/console.md) with -Mode Sandbox. Verify the Demo Sandbox banner before submitting. For a read-only persistence walkthrough, stop the sandbox, start with -Mode Persistent, sign in again and search for the existing Pilot65 verification lead. Compare both sources, history and score with the [verification record](../reports/phase-6-5.md). Do not replay live booking, execute unrelated pending actions or change consent in the hosted CRM. Return to Demo Sandbox for the walkthrough below. All enquiries must be synthetic.
 
 | Minutes | Operator steps | What to inspect |
 |---|---|---|
 | 0–3 | Sign in, open Overview and change the activity range. Open Settings. | Source counts, grades, worker heartbeat, storage and provider boundaries. |
 | 3–6 | Search for Priya Shah in Lead Inbox, filter Hot and open the lead. | Original message, six score contributions, evidence, heuristic confidence and proposed slots. |
 | 6–10 | In AI Playground select Cross-channel. Submit Instagram, replay the webhook, then continue using the preselected website channel. Qualify the combined thread. | Duplicate prevention, linked identity and two messages. Gemini can return a different decision or require repair. |
-| 10–14 | Start a fresh Hot example, submit, qualify and open Consultations. Use an existing replay offer if live extraction is unavailable. | Decline once, then explicitly select a simulated slot. Wait for the worker and refresh. Reschedule with a new confirmation, then cancel. Simulated meetings have no Meet link. |
+| 10–14 | Start a fresh Hot example, submit, qualify and open Consultations. Use an existing replay offer if live extraction is unavailable. | Decline once, then explicitly select a simulated slot. Wait for the worker and refresh. Inspect Month, return to List, reschedule with a new confirmation, then cancel. Simulated meetings have no Meet link. |
 | 14–18 | Submit Warm and qualify. Record explicit fictional permission if appropriate. Inspect Follow-ups and then withdraw permission. Try Cold and Incomplete. | Separate routing from permission. Show the 24/72-hour schedule, cancellation, parking and clarification. Do not fast-forward or claim delivery before execution. |
 | 18–22 | Try Hinglish, Injection and Opt-out on separate synthetic identities. Inspect Human Review. | Sensitive requests stay with an operator. Add a note and resolve. For the ambiguous currency case inspect clarification or a correction followed by requalification. Opt-out blocks outreach. |
 | 22–25 | Open Activity Logs and filter by customer, event and status. | Ingestion, decisions, consent changes, queue and booking transitions, simulated delivery and review notes. |

@@ -11,7 +11,7 @@ Paths under app refer to backend/app. Tests are in backend/tests. Status reflect
 | CRM fields, source, owner, timestamps, history | Implemented, owner optional | database/migrations/001_intake.sql, 003_qualification.sql, 004_actions.sql | test_postgres.py, scripts/verify_actions.py | Production operator directory |
 | Enforced lead transitions | Implemented | app/services/status.py, handover.py | test_ingestion.py, test_actions.py | More multi-user workflows |
 | Grade, reasons and confidence | Partial | app/services/scoring.py, docs/product/scoring.md | test_qualification.py | Blocked leads can remain ungraded. No-reply grade is provisional in audit. Validate thresholds |
-| Hot consultation conversation and Meet | Real Google Calendar and Meet verified, chat simulated | app/services/booking.py, calendar.py | scripts/verify_google_booking.py and scripts/audit_google_booking.py verified one hosted booking, replay and cancellation | No call participation or invitations tested |
+| Hot consultation conversation and Meet | Real Google Calendar and Meet verified, chat simulated | app/services/booking.py, calendar.py | scripts/verify_google_booking.py and scripts/audit_google_booking.py verified one hosted booking, replay and cancellation. [Phase 6.5](../reports/phase-6-5.md) repeated the workflow through the console | No call participation or invitations tested |
 | Warm personalized follow-ups | Implemented with explicit consent | app/services/communication.py, policy.py | Hosted Gemini selection, simulated delivery, template tests | Evaluate copy quality |
 | Cold nurture or park | Implemented | policy.py, execution.py | test_cold_and_nurture and hosted park | Confirm business cadence |
 | Clarify one or two fields, handle silence | Implemented | app/services/scoring.py, execution.py | test_clarification, test_stale_offer_and_unanswered_clarification | Evaluate provisional scoring |
@@ -26,7 +26,8 @@ Paths under app refer to backend/app. Tests are in backend/tests. Status reflect
 | Code, setup, architecture, prompt pack, scoring rubric | Available locally | README.md, docs/architecture/, prompts/, docs/product/scoring.md | Local test suite and Git history | Public repository requires later approval |
 | Mini PRD, video, reflection and delivery | Deferred | docs/product/, docs/reports/ | No submission made | 1–2 page PRD with users, scope, metrics and risks. 3–5 minute Hot/Warm/Cold/adversarial demo. Half-page reflection and submission links |
 | Explain assumptions and disclose assistance | Ongoing | README.md, AI_ASSISTANCE.md | Per-phase log | Candidate walkthrough |
-| Operator UI and logs | Implemented locally | [Console](../architecture/console.md), frontend/src, backend/console.py | Playwright and test_console.py, [walkthrough](demo.md) | Production identity, large CRM pagination, real-provider UI verification |
+| Operator UI and logs | Implemented locally | [Console](../architecture/console.md), frontend/src, backend/console.py | Playwright and test_console.py, [walkthrough](demo.md) | Production identity and large CRM pagination |
+| Persistent console and operator security | [Phase 6.5 verification](../reports/phase-6-5.md) | backend/console.py, scripts/console.ps1 | Hosted cross-channel intake, live qualification, restart, replay, restricted readback, session tests | Multi-user RBAC and production identity |
 | Evaluation exploration | Implemented | frontend/src/Lab.tsx, archived Phase 5 results | Browser checks on comparison, cases and four terminal errors | Human adjudication |
 | Optional bonus | Partial | English/Hinglish prompts and operator dashboard | Synthetic browser checks | Real social APIs, traces and feedback loop not claimed |
 

@@ -125,3 +125,71 @@ def test_local_projection(monkeypatch, client):
         assert result.is_success
         assert result.json()["system"]["storage"] == "PostgreSQL"
         assert result.json()["system"]["worker"] == "Off"
+
+
+def test_throttle(client):
+    c, key = client
+    for _ in range(6):
+        assert c.post("/console/login", json={"password": "wrong"}).status_code == 401
+    assert c.post("/console/login", json={"password": key}).status_code == 429
+
+
+def test_session_rotation_and_logout(client):
+    c, key = client
+
+    def login():
+        c.post("/console/login", json={"password": key})
+        return c.cookies.get("pilot_8765")
+
+    first = login()
+    second = login()
+    assert first != second
+
+    def denied(token):
+        assert (
+            c.get(
+                "/console/workspace", headers={"Cookie": "pilot_8765=" + token}
+            ).status_code
+            == 401
+        )
+
+    denied(first)
+    assert c.post("/console/logout", json={}).is_success
+    denied(second)
+
+
+def test_expiry_and_port():
+    key = secrets.token_urlsafe()
+    app = create_console(key, seed=False, worker=False, port=8768, ttl=0)
+    origin = "http://127.0.0.1:8768"
+    with TestClient(app, base_url=origin, headers={"Origin": origin}) as c:
+        res = c.post("/console/login", json={"password": key})
+        token = res.headers["set-cookie"].split(";")[0]
+        assert c.get("/console/workspace", headers={"Cookie": token}).status_code == 401
+        assert (
+            c.post(
+                "/console/login", json={"password": key}, headers={"Origin": ORIGIN}
+            ).status_code
+            == 403
+        )
+
+
+def test_workspace_isolation(client):
+    c, key = client
+    c.post("/console/login", json={"password": key})
+    settings = c.get("/console/workspace").json()["system"]
+    assert settings["mode"] == "Demo Sandbox" and settings["calendar"] == "simulated"
+    assert c.post("/console/api/workspace", json={"google": True}).status_code == 404
+    assert (
+        c.post(
+            "/console/api/webhooks/website", json={"email": "person@example.com"}
+        ).status_code
+        == 422
+    )
+    assert (
+        c.post(
+            "/console/api/actions/" + str(uuid4()) + "/execute",
+            json={"externalApproval": True},
+        ).status_code
+        == 409
+    )

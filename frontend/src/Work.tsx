@@ -78,31 +78,42 @@ function Insights({ l }: { l: Lead }) {
               {r.reason} {r.score?.reason !== r.reason && r.score?.reason}
             </p>
             {r.score &&
-              Object.entries(r.score.breakdown).map(([key, b], i) => (
-                <div className="part" key={key}>
-                  <div className="bar">
-                    {
-                      [
-                        "Requirement clarity",
-                        "Budget readiness",
-                        "Timeline & urgency",
-                        "Purchase intent",
-                        "Decision authority",
-                        "Contact readiness",
-                      ][i]
-                    }
-                    <b>
-                      {b.points} / {[20, 25, 20, 20, 10, 5][i]}
-                    </b>
+              [
+                "service",
+                "budget",
+                "timeline",
+                "intent",
+                "authority",
+                "contact",
+              ].map((key, i) => {
+                const b = r.score!.breakdown[key];
+                if (!b) return null;
+                return (
+                  <div className="part" key={key}>
+                    <div className="bar">
+                      {
+                        [
+                          "Requirement clarity",
+                          "Budget readiness",
+                          "Timeline & urgency",
+                          "Purchase intent",
+                          "Decision authority",
+                          "Contact readiness",
+                        ][i]
+                      }
+                      <b>
+                        {b.points} / {[20, 25, 20, 20, 10, 5][i]}
+                      </b>
+                    </div>
+                    <progress
+                      aria-label={key}
+                      max={[20, 25, 20, 20, 10, 5][i]}
+                      value={b.points}
+                    />
+                    <small>{b.reason}</small>
                   </div>
-                  <progress
-                    aria-label={key}
-                    max={[20, 25, 20, 20, 10, 5][i]}
-                    value={b.points}
-                  />
-                  <small>{b.reason}</small>
-                </div>
-              ))}
+                );
+              })}
             <small>
               {r.model || "Policy gate"} · {r.prompt} · {r.attempts} attempt
               {r.attempts === 1 ? "" : "s"} · {r.latency_ms} ms · heuristic,
@@ -218,6 +229,21 @@ export function Detail() {
         </div>
         <Insights l={l} />
       </div>
+      <Panel title="Qualification history">
+        {[...l.history].reverse().map((r) => (
+          <details key={r.at}>
+            <summary>
+              {date(r.at)} · {r.score?.grade || "Ungraded"} ·{" "}
+              {r.score?.points ?? "—"} points · {pretty(r.route)}
+            </summary>
+            <p>
+              {r.model || "Policy gate"} · {r.reason}
+            </p>
+            <Fields data={r.facts} />
+          </details>
+        ))}
+        {!l.history.length && <p>No qualification recorded.</p>}
+      </Panel>
       <Logs only={l} />
     </div>
   );
@@ -312,7 +338,11 @@ export function Playground() {
           >
             <label>
               Channel
-              <select value={source} onChange={(e) => channel(e.target.value)}>
+              <select
+                aria-label="Channel"
+                value={source}
+                onChange={(e) => channel(e.target.value)}
+              >
                 <option value="instagram">Instagram</option>
                 <option value="website">Website</option>
               </select>
@@ -472,6 +502,79 @@ function JobRow({ l, j }: { l: Lead; j: Job }) {
     </article>
   );
 }
+function Month({
+  items,
+}: {
+  items: { l: Lead; m: Lead["meetings"][number] }[];
+}) {
+  const [month, set] = useState(() => new Date());
+  const year = month.getFullYear(),
+    index = month.getMonth();
+  const offset = (new Date(year, index, 1).getDay() + 6) % 7;
+  const count = new Date(year, index + 1, 0).getDate();
+  const move = (by: number) => set(new Date(year, index + by, 1));
+  return (
+    <div>
+      <div className="bar">
+        <button aria-label="Previous month" onClick={() => move(-1)}>
+          ‹
+        </button>
+        <h3>
+          {month.toLocaleDateString("en-GB", {
+            month: "long",
+            year: "numeric",
+          })}
+        </h3>
+        <button aria-label="Next month" onClick={() => move(1)}>
+          ›
+        </button>
+      </div>
+      <div className="scroll">
+        <div className="month">
+          {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((s) => (
+            <b key={s}>{s}</b>
+          ))}
+          {Array.from(
+            { length: Math.ceil((offset + count) / 7) * 7 },
+            (_, n) => {
+              const day = n - offset + 1,
+                d = new Date(year, index, day);
+              return (
+                <div key={n}>
+                  {day > 0 && day <= count && (
+                    <>
+                      {day}
+                      {items
+                        .filter(
+                          ({ m }) =>
+                            new Date(m.start).toDateString() ===
+                            d.toDateString(),
+                        )
+                        .map(({ l, m }) => (
+                          <Link
+                            key={m.id}
+                            className={m.status}
+                            to={"/inbox/" + l.id}
+                          >
+                            {new Date(m.start).toLocaleTimeString("en-GB", {
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            })}{" "}
+                            · {l.name} · {m.status}
+                          </Link>
+                        ))}
+                    </>
+                  )}
+                </div>
+              );
+            },
+          )}
+        </div>
+      </div>
+      <small>Local times · Open a customer to manage the meeting.</small>
+    </div>
+  );
+}
 export function Queue({
   calendar = false,
   only,
@@ -479,6 +582,7 @@ export function Queue({
   calendar?: boolean;
   only?: Lead;
 }) {
+  const [grid, toggle] = useState(false);
   const crm = useCRM(),
     [status, set] = useState(""),
     [q, query] = useState("");
@@ -511,50 +615,83 @@ export function Queue({
           title="Consultations"
           right={<Badge value={crm.system.calendar} />}
         >
-          {meetings.map(({ m, l }) => (
-            <article key={m.id}>
-              <div className="bar">
-                <Person lead={l} small />
-                <Badge value={m.status} />
-              </div>
-              {date(m.start)} · {m.provider} ·{" "}
-              {Date.parse(m.start) > Date.parse(crm.system.timestamp) &&
-              m.status === "booked"
-                ? "Upcoming"
-                : "History"}
-              {m.status === "booked" && (
-                <div className="tools">
-                  {m.meet && (
-                    <a href={m.meet} target="_blank" rel="noreferrer">
-                      Join Meet
-                    </a>
-                  )}
-                  {["reschedule", "cancel"].map((k) => (
-                    <button
-                      key={k}
-                      onClick={() =>
-                        crm.act(
-                          "meetings/" + m.id + "/" + k,
-                          {},
-                          pretty(k) + " this " + m.provider + " consultation?",
-                        )
-                      }
-                    >
-                      {pretty(k)}
-                    </button>
-                  ))}
+          {!only && (
+            <div className="tools">
+              <button
+                aria-pressed={!grid}
+                className={!grid ? "chosen" : ""}
+                onClick={() => toggle(false)}
+              >
+                List
+              </button>
+              <button
+                aria-pressed={grid}
+                className={grid ? "chosen" : ""}
+                onClick={() => toggle(true)}
+              >
+                Month
+              </button>
+            </div>
+          )}
+          {grid ? (
+            <Month items={meetings} />
+          ) : (
+            meetings.map(({ m, l }) => (
+              <article key={m.id}>
+                <div className="bar">
+                  <Person lead={l} small />
+                  <Badge value={m.status} />
                 </div>
-              )}
-            </article>
-          ))}
-          {!meetings.length && <Empty>No meetings booked</Empty>}
+                {date(m.start)} · {m.provider} ·{" "}
+                {Date.parse(m.start) > Date.parse(crm.system.timestamp) &&
+                m.status === "booked"
+                  ? "Upcoming"
+                  : "History"}
+                {m.provider !== crm.system.calendar && (
+                  <small>
+                    Open the matching provider to manage this meeting.
+                  </small>
+                )}
+                {m.provider === crm.system.calendar &&
+                  m.status === "booked" && (
+                    <div className="tools">
+                      {m.meet && (
+                        <a href={m.meet} target="_blank" rel="noreferrer">
+                          Join Meet
+                        </a>
+                      )}
+                      {["reschedule", "cancel"].map((k) => (
+                        <button
+                          key={k}
+                          onClick={() =>
+                            crm.act(
+                              "meetings/" + m.id + "/" + k,
+                              {},
+                              pretty(k) +
+                                " this " +
+                                m.provider +
+                                " consultation?",
+                            )
+                          }
+                        >
+                          {pretty(k)}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+              </article>
+            ))
+          )}
+          {!grid && !meetings.length && <Empty>No meetings booked</Empty>}
         </Panel>
       )}
       <Panel
         title={
           calendar ? "Slot offers & booking jobs" : "Follow-ups & communication"
         }
-        right={<Badge value={crm.system.delivery} />}
+        right={
+          <Badge value={calendar ? crm.system.calendar : crm.system.delivery} />
+        }
       >
         {!only && (
           <div className="tools">
@@ -818,6 +955,9 @@ export function Config() {
       <Panel title="Workspace">
         <Fields
           data={{
+            workspace: s.mode,
+            persistence:
+              s.mode === "Persistent CRM" ? "Persistent" : "Temporary",
             database: s.storage + " · connected",
             gemini: s.gemini
               ? "Key configured · connectivity checked on use"
@@ -826,7 +966,10 @@ export function Config() {
             prompt: s.prompt,
             calendar: s.calendar,
             communication: s.delivery,
-            worker: s.worker,
+            worker:
+              s.worker === "Off"
+                ? "Manual execution · no automatic polling"
+                : s.worker,
             last_poll: date(s.last_poll),
           }}
         />

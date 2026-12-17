@@ -14,6 +14,8 @@ The mandatory scope follows the supplied project objective. The sequence is prop
 
 6. **Operator console (implemented)** — nine responsive pages plus lead details, protected operator actions, an isolated demonstration worker, Evaluation Lab and [walkthrough](docs/product/demo.md).
 
+   - **Phase 6.5** — explicit Sandbox and Persistent launch options, scoped hosted verification, session isolation, provider checks, score history and month grid. See [verification](docs/reports/phase-6-5.md). Multi-user identity, role-based access control, and scalable CRM pagination remain future work.
+
 Submission materials, mini PRD, video and reflection remain outside this phase and require separate approval.
 
 ## Optional bonuses

@@ -21,7 +21,7 @@ os.environ.update(
     OPERATOR_ID=str(uuid4()),
     GEMINI_API_KEY="fixture",
 )
-app = create_console(os.environ.pop("TEST_PASSPHRASE"))
+app = create_console(os.environ.pop("TEST_PASSPHRASE"), port=8767)
 r = next(
     x
     for x in lines(ARCHIVE / "predictions.jsonl")
@@ -38,4 +38,4 @@ fixture = json.dumps(
     }
 )
 app.state.inner.dependency_overrides[provider] = lambda: MockProvider(fixture)
-uvicorn.run(app, host="127.0.0.1", port=8765, access_log=False, proxy_headers=False)
+uvicorn.run(app, host="127.0.0.1", port=8767, access_log=False, proxy_headers=False)

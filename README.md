@@ -2,7 +2,21 @@
 
 Prewise 48-hour AI Engineer evaluation. The goal is to turn Instagram and website enquiries into qualified CRM leads, follow-ups and consultation bookings with human oversight.
 
-## Phase 6 operator console
+## Phase 6.5 workspace selection
+
+Use PowerShell from the project root after Python setup. Choose one launch command. The demo uses temporary data, simulated messaging and a simulated calendar. Live Gemini qualification remains available when configured. Persistent CRM uses the configured restricted database, writes real records and never seeds examples or automatically sweeps pending work.
+
+```powershell
+# Demo Sandbox
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\console.ps1 -Mode Sandbox
+
+# Persistent CRM with simulated calendar and messaging
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\console.ps1 -Mode Persistent
+```
+
+Open [the console](http://127.0.0.1:8765), enter the temporary passphrase chosen in the terminal and check the mode banner before submitting. Ctrl+C stops the foreground process. Use `-Port 8766` for a different loopback port. Consult the [mode and provider safeguards](docs/architecture/console.md) before running a due action. [Hosted verification](docs/reports/phase-6-5.md) records the evidence and limits.
+
+## Demo workspace
 
 After the Python setup below, run from the project root in PowerShell.
 

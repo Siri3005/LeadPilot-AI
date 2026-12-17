@@ -9,7 +9,7 @@ import time
 from collections import deque
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import httpx
 from app.agents.extraction import Gemini, MockProvider
@@ -269,7 +269,8 @@ def workspace(repo, calendar, heartbeat):
                         "status": a.status,
                         "provider": a.details["provider"],
                         "meet": link
-                        if a.details["provider"] == "google"
+                        if a.status == "booked"
+                        and calendar.name == a.details["provider"] == "google"
                         and re.fullmatch(
                             r"https://meet\.google\.com/[a-z]{3}-[a-z]{4}-[a-z]{3}",
                             link,
@@ -314,6 +315,7 @@ def workspace(repo, calendar, heartbeat):
                         for r in find(HumanReview, status="open")
                     ],
                     "run": decision(current) if current else None,
+                    "history": [decision(r) for r in runs],
                     "previous": decision(runs[-1]) if runs and not current else None,
                     "jobs": jobs,
                     "meetings": meetings,
@@ -325,6 +327,7 @@ def workspace(repo, calendar, heartbeat):
         "system": {
             "timestamp": now(),
             "storage": storage,
+            "mode": "Persistent CRM" if storage == "PostgreSQL" else "Demo Sandbox",
             "calendar": calendar.name,
             "delivery": "simulated",
             "model": Gemini().model,
@@ -344,8 +347,17 @@ class Login(BaseModel):
 
 
 def create_console(
-    password: str, *, seed=True, worker=True, persistent=False, google=False
+    password: str,
+    *,
+    seed=True,
+    worker=True,
+    persistent=False,
+    google=False,
+    port=8765,
+    ttl=7200,
 ):
+    host = f"127.0.0.1:{port}"
+    cookie = f"pilot_{port}"
     if not 12 <= len(password) <= 256:
         raise ValueError("Choose 12–256 characters")
     if persistent and (seed or worker):
@@ -413,17 +425,17 @@ def create_console(
     @app.middleware("http")
     async def gate(request: Request, call_next):
         path = request.url.path
-        if request.headers.get("host") != "127.0.0.1:8765":
+        if request.headers.get("host") != host:
             return Response(status_code=403)
         if path.startswith("/console/"):
             if request.method != "GET" and (
-                request.headers.get("origin") != ORIGIN
+                request.headers.get("origin") != "http://" + host
                 or request.headers.get("content-type") != "application/json"
             ):
                 return Response(status_code=403)
             if (
                 path != "/console/login"
-                and sessions.get(request.cookies.get("pilot"), 0) <= time.monotonic()
+                and sessions.get(request.cookies.get(cookie), 0) <= time.monotonic()
             ):
                 return Response(status_code=401)
         result = await call_next(request)
@@ -449,11 +461,11 @@ def create_console(
             raise HTTPException(401)
         sessions.clear()
         token = secrets.token_urlsafe(32)
-        sessions[token] = t + 7200
+        sessions[token] = t + ttl
         response.set_cookie(
-            "pilot",
+            cookie,
             token,
-            max_age=7200,
+            max_age=ttl,
             httponly=True,
             samesite="strict",
             path="/console",
@@ -462,8 +474,8 @@ def create_console(
 
     @app.post("/console/logout")
     def logout(request: Request, response: Response):
-        sessions.pop(request.cookies.get("pilot"), None)
-        response.delete_cookie("pilot", path="/console")
+        sessions.pop(request.cookies.get(cookie), None)
+        response.delete_cookie(cookie, path="/console")
         return {"ok": True}
 
     @app.get("/console/workspace")
@@ -506,6 +518,29 @@ def create_console(
                 payload.get("email", "")
             ).lower().endswith("@example.invalid"):
                 raise HTTPException(422)
+            # A restart with a different provider must not consume a foreign offer/job.
+            if path.startswith(("meetings/", "offers/", "actions/")):
+                try:
+                    key = UUID(path.split("/")[1])
+                except ValueError:
+                    raise HTTPException(422) from None
+
+                def compatible():
+                    with repo.transaction() as tx:
+                        records = tx.find(
+                            Appointment if path.startswith("meetings/") else Action,
+                            id=key,
+                        )
+                        if not records:
+                            return False
+                        row = records[0]
+                        meta = (
+                            row.details if isinstance(row, Appointment) else row.payload
+                        )
+                        return meta.get("provider", cal.name) == cal.name
+
+                if not await asyncio.to_thread(compatible):
+                    raise HTTPException(409)
             headers = {
                 "X-API-Key": os.environ["LEADPILOT_API_KEY"],
                 "X-Operator-Key": os.environ["OPERATOR_KEY"],
@@ -545,6 +580,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--persistent", action="store_true")
     parser.add_argument("--google", action="store_true")
+    parser.add_argument("--port", type=int, default=8765)
     options = parser.parse_args()
     if options.persistent:
         load_local_config()
@@ -571,9 +607,10 @@ if __name__ == "__main__":
             worker=not options.persistent,
             persistent=options.persistent,
             google=options.google,
+            port=options.port,
         ),
         host="127.0.0.1",
-        port=8765,
+        port=options.port,
         access_log=False,
         proxy_headers=False,
     )

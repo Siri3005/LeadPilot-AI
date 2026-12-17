@@ -112,15 +112,19 @@ function Shell() {
     }
   }, []);
   useEffect(() => {
-    const start = setTimeout(reload, 0);
-    const tick = setInterval(() => {
-      if (!document.hidden && !working.current && !locked) void reload();
-    }, 8000);
+    const start =
+      !data?.system.mode && !locked ? setTimeout(reload, 0) : undefined;
+    const tick = setInterval(
+      () => {
+        if (!document.hidden && !working.current && !locked) void reload();
+      },
+      data?.system.mode === "Persistent CRM" ? 30000 : 8000,
+    );
     return () => {
       clearTimeout(start);
       clearInterval(tick);
     };
-  }, [locked, reload]);
+  }, [locked, reload, data?.system.mode]);
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => tell(""), 4500);
@@ -273,7 +277,7 @@ function Shell() {
           <div className="operator">
             <span className="avatar a3">OP</span>
             <div>
-              Operator<small>Local workspace</small>
+              Operator<small>{data.system.mode}</small>
             </div>
             <button
               title="Sign out"
@@ -351,12 +355,20 @@ function Shell() {
           </header>
           <div className="content">
             {error && <p role="alert">{error} Data may be stale.</p>}
-            {data.system.storage !== "Isolated memory" && (
-              <p role="alert">
-                Persistent CRM · Changes saved · Calendar:{" "}
-                {data.system.calendar}
-              </p>
-            )}
+            <div
+              className={
+                "mode " +
+                (data.system.mode === "Persistent CRM" ? "persistent" : "")
+              }
+            >
+              <b>{data.system.mode}</b>
+              <span>
+                {data.system.mode === "Persistent CRM"
+                  ? "Changes are saved · Manual worker"
+                  : "Resets on restart"}
+              </span>
+              <span>Calendar · {data.system.calendar}</span>
+            </div>
             <div className="heading">
               <div>
                 <h1>{title}</h1>
@@ -372,8 +384,8 @@ function Shell() {
                         " calendar · Times shown in your local timezone",
                       "Consent-aware queue · Simulated delivery only",
                       "Resolve flagged enquiries with an audited decision.",
-                      "Frozen Phase 5 benchmark · Live Gemini results",
-                      "Local CRM events and operator decisions",
+                      "Archived Phase 5 benchmark · Recorded Gemini results",
+                      "CRM events and operator decisions",
                       "Read-only configuration and service health",
                     ][nav.findIndex((n) => n[0] === page)]
                   }

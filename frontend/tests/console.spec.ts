@@ -25,6 +25,9 @@ test("navigation, inbox, chart data, lab inspection and responsive shell", async
   await expect(page.locator("tbody tr")).toHaveCount(1);
   await page.getByText("Priya Shah").click();
   await expect(page.getByText("Budget readiness")).toBeVisible();
+  await expect(
+    page.locator(".part").filter({ hasText: "Budget readiness" }),
+  ).toContainText("15 / 25");
   await snap(page, "lead");
   await page.getByRole("link", { name: "Evaluation Lab" }).click();
   await expect(page.getByText(/60 conversations/)).toBeVisible();
@@ -106,6 +109,9 @@ test("explicit selection, simulated booking and cancellation", async ({
   const meeting = page
     .locator("article")
     .filter({ has: page.getByRole("button", { name: "Reschedule" }) });
+  await page.getByRole("button", { name: "Month", exact: true }).click();
+  await expect(page.locator(".month .booked")).toHaveCount(1);
+  await page.getByRole("button", { name: "List", exact: true }).click();
   const before = await meeting.innerText();
   await page.getByRole("button", { name: "Reschedule" }).click();
   await page.getByLabel("Refresh workspace").click();
