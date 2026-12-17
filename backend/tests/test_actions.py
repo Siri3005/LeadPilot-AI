@@ -45,6 +45,7 @@ class Broken:
 
 @pytest.fixture
 def repo(monkeypatch):
+    monkeypatch.delenv("LEAD_OUTREACH_LIMIT", raising=False)
     for key in ("FOLLOWUP_HOURS", "NURTURE_DAYS", "BUDGET_FLOORS", "SERVICE_CATALOG"):
         monkeypatch.delenv(key, raising=False)
     monkeypatch.setenv("CALENDAR_PROVIDER", "simulated")
@@ -68,8 +69,8 @@ def allow(repo, lid, yes=True):
     )
 
 
-def prepare(repo, route="hot", consent=False):
-    email = uuid4().hex + "@example.com"
+def prepare(repo, route="hot", consent=False, email=None):
+    email = email or uuid4().hex + "@example.com"
     text = "I need a website. INR 80000 this month."
     fields = dict(
         service_requirement="website", budget_max=80000, currency="INR", timeline="this month"
@@ -106,6 +107,95 @@ def offered(repo, cal):
     a = execute(repo, actions[0].id, cal, Writer())
     assert a.state == "awaiting_confirmation" and 1 <= len(a.payload["slots"]) <= 3
     return lid, a, datetime.fromisoformat(a.payload["slots"][0])
+
+
+def test_ceiling_across_revisions_and_optout(repo, monkeypatch):
+    monkeypatch.setenv("LEAD_OUTREACH_LIMIT", "2")
+    cal = SimulatedCalendar()
+    lid, email, jobs = prepare(repo, "warm", True)
+    execute(repo, jobs[0].id, cal, Writer(), jobs[0].due_at)
+    for _ in range(2):
+        same, _, jobs = prepare(repo, "warm", email=email)
+        assert same == lid
+        for job in sorted(jobs, key=lambda j: j.due_at):
+            execute(repo, job.id, cal, Writer(), job.due_at)
+    sent = records(repo, Event, event="delivered")
+    assert len(sent) == len({e.details["revision"] for e in sent}) == 2
+    assert records(repo, Event, event="outreach_limited")
+    message(repo, email, "STOP")
+    assert records(repo, Lead, id=lid)[0].opted_out_at
+    assert len(records(repo, Event, event="delivered")) == 2
+
+
+def test_competing_jobs_share_last_delivery(repo, monkeypatch):
+    from app.services.policy import enqueue
+
+    monkeypatch.setenv("LEAD_OUTREACH_LIMIT", "1")
+    lid, _, jobs = prepare(repo, "warm", True)
+    first = jobs[0]
+    with repo.transaction(write=True) as tx:
+        other = enqueue(
+            tx, lid, first.revision, "follow_up", "race", first.due_at, first.payload
+        )
+    with ThreadPoolExecutor(2) as pool:
+        states = list(
+            pool.map(
+                lambda job: (
+                    execute(
+                        repo, job.id, SimulatedCalendar(), Writer(), job.due_at
+                    ).state
+                ),
+                [first, other],
+            )
+        )
+    assert sorted(states) == ["cancelled", "completed"]
+    assert len(records(repo, Event, event="delivered")) == 1
+
+
+def test_confirm_at_limit(repo, monkeypatch):
+    monkeypatch.setenv("LEAD_OUTREACH_LIMIT", "1")
+    cal = SimulatedCalendar()
+    _, a, slot = offered(repo, cal)
+    job = confirm(repo, a.id, slot, True)
+    assert execute(repo, job.id, cal, Writer()).state == "completed"
+    assert len(records(repo, Appointment)) == 1
+    change = request_change(repo, records(repo, Appointment)[0].id, False)
+    assert execute(repo, change.id, cal, Writer()).state == "awaiting_confirmation"
+
+
+def test_revision_ceiling_still_applies(repo, monkeypatch):
+    from app.services.policy import enqueue
+
+    monkeypatch.setenv("LEAD_OUTREACH_LIMIT", "10")
+    lid, _, jobs = prepare(repo, "warm", True)
+    first = jobs[0]
+    with repo.transaction(write=True) as tx:
+        competing = [
+            enqueue(
+                tx,
+                lid,
+                first.revision,
+                "follow_up",
+                str(i),
+                first.due_at,
+                first.payload,
+            )
+            for i in range(3, 7)
+        ]
+    states = [
+        execute(repo, job.id, SimulatedCalendar(), Writer(), job.due_at).state
+        for job in competing
+    ]
+    assert states == ["completed"] * 3 + ["cancelled"]
+    assert len(records(repo, Event, event="delivered")) == 3
+
+
+@pytest.mark.parametrize("limit", ["0", "-1", "invalid"])
+def test_invalid_or_disabled_limit_preserves_decision(repo, monkeypatch, limit):
+    monkeypatch.setenv("LEAD_OUTREACH_LIMIT", limit)
+    lid, _, jobs = prepare(repo)
+    assert not jobs and records(repo, Lead, id=lid)[0].status == Status.SCORED
+    assert records(repo, Event, event="outreach_limited")
 
 
 def test_booking_and_changes(repo):

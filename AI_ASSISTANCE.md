@@ -65,3 +65,7 @@ Codex used Playwright with Edge, isolated local tests and scoped readbacks under
 ## 2026-12-17 - Phase 7 documentation and audit
 
 Codex read the private assignment, mapped requirements to code and evidence, drafted the PRD, rubric, reflection and walkthroughs, rendered diagrams and PDFs, and reviewed Git history, dependency metadata and offline regressions. It reused archived Gemini metrics. No fresh benchmark, hosted write or external publication was requested for this phase. The candidate must review claims and explain the design before submission.
+
+## Final compliance refinement after publication
+
+Codex implemented a cross-revision outreach cap using the existing transactional ledger, created offline execution and confidence analyses, added regression checks and updated publication status. The execution fixtures reconstruct archived fields and substitute synthetic validation failures where raw replies were discarded. No live evaluation, hosted operation or change to the original prompts, thresholds or paired data was needed. The candidate reviews these local changes before any push.

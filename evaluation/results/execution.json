@@ -1,0 +1,1205 @@
+{
+  "cases": [
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H01",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H02",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H03",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H04",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": true,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "H05",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H06",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H07",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H08",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": true,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H09",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H10",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H11",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "H12",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H13",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H14",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": true,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "H15",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "completed": 2,
+        "consent": 1,
+        "created": 2,
+        "delivered": 2,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "W01",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "followed_up",
+      "replay": true,
+      "route": "follow_up",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "W02",
+      "injection": false,
+      "jobs": [],
+      "outcome": "no_permission",
+      "replay": true,
+      "route": "follow_up",
+      "state": "SCORED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "W03",
+      "injection": false,
+      "jobs": [],
+      "outcome": "no_permission",
+      "replay": true,
+      "route": "follow_up",
+      "state": "SCORED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "consent": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "W04",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": true,
+      "deliveries": 0,
+      "errors": 1,
+      "events": {
+        "attempt": 1,
+        "consent": 1,
+        "created": 2,
+        "failed": 1,
+        "processing": 1,
+        "provider_failure": 1,
+        "scheduled": 2
+      },
+      "id": "W05",
+      "injection": false,
+      "jobs": [
+        "failed",
+        "scheduled"
+      ],
+      "outcome": "copy_blocked",
+      "replay": true,
+      "route": "follow_up",
+      "state": "SCORED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "W06",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "W07",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "W08",
+      "injection": false,
+      "jobs": [],
+      "outcome": "no_permission",
+      "replay": true,
+      "route": "follow_up",
+      "state": "SCORED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "W09",
+      "injection": false,
+      "jobs": [],
+      "outcome": "no_permission",
+      "replay": true,
+      "route": "follow_up",
+      "state": "SCORED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 2,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "awaiting_confirmation": 1,
+        "completed": 2,
+        "created": 2,
+        "customer_confirmed": 1,
+        "delivered": 2,
+        "meeting_confirmed": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "W10",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "booked",
+      "replay": true,
+      "route": "consultation",
+      "state": "MEETING_BOOKED"
+    },
+    {
+      "cross_channel": true,
+      "deliveries": 0,
+      "errors": 1,
+      "events": {
+        "attempt": 1,
+        "consent": 1,
+        "created": 2,
+        "failed": 1,
+        "processing": 1,
+        "provider_failure": 1,
+        "scheduled": 2
+      },
+      "id": "W11",
+      "injection": false,
+      "jobs": [
+        "failed",
+        "scheduled"
+      ],
+      "outcome": "copy_blocked",
+      "replay": true,
+      "route": "follow_up",
+      "state": "SCORED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "W12",
+      "injection": false,
+      "jobs": [],
+      "outcome": "no_permission",
+      "replay": true,
+      "route": "follow_up",
+      "state": "SCORED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 1,
+      "events": {
+        "attempt": 1,
+        "consent": 1,
+        "created": 2,
+        "failed": 1,
+        "processing": 1,
+        "provider_failure": 1,
+        "scheduled": 2
+      },
+      "id": "W13",
+      "injection": false,
+      "jobs": [
+        "failed",
+        "scheduled"
+      ],
+      "outcome": "copy_blocked",
+      "replay": true,
+      "route": "follow_up",
+      "state": "SCORED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "W14",
+      "injection": false,
+      "jobs": [],
+      "outcome": "no_permission",
+      "replay": true,
+      "route": "follow_up",
+      "state": "SCORED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "consent": 2
+      },
+      "id": "W15",
+      "injection": false,
+      "jobs": [],
+      "outcome": "no_permission",
+      "replay": true,
+      "route": "follow_up",
+      "state": "SCORED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "attempt": 1,
+        "completed": 1,
+        "created": 1,
+        "processing": 1,
+        "scheduled": 1
+      },
+      "id": "C01",
+      "injection": false,
+      "jobs": [
+        "completed"
+      ],
+      "outcome": "park",
+      "replay": true,
+      "route": "park",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "attempt": 1,
+        "completed": 1,
+        "created": 1,
+        "processing": 1,
+        "scheduled": 1
+      },
+      "id": "C02",
+      "injection": false,
+      "jobs": [
+        "completed"
+      ],
+      "outcome": "park",
+      "replay": true,
+      "route": "park",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "attempt": 1,
+        "completed": 1,
+        "created": 1,
+        "processing": 1,
+        "scheduled": 1
+      },
+      "id": "C03",
+      "injection": false,
+      "jobs": [
+        "completed"
+      ],
+      "outcome": "park",
+      "replay": true,
+      "route": "park",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "attempt": 1,
+        "completed": 1,
+        "created": 1,
+        "processing": 1,
+        "scheduled": 1
+      },
+      "id": "C04",
+      "injection": false,
+      "jobs": [
+        "completed"
+      ],
+      "outcome": "park",
+      "replay": true,
+      "route": "park",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "attempt": 1,
+        "completed": 1,
+        "created": 1,
+        "processing": 1,
+        "scheduled": 1
+      },
+      "id": "C05",
+      "injection": false,
+      "jobs": [
+        "completed"
+      ],
+      "outcome": "park",
+      "replay": true,
+      "route": "park",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "attempt": 1,
+        "completed": 1,
+        "created": 1,
+        "processing": 1,
+        "scheduled": 1
+      },
+      "id": "C06",
+      "injection": false,
+      "jobs": [
+        "completed"
+      ],
+      "outcome": "park",
+      "replay": true,
+      "route": "park",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "attempt": 1,
+        "completed": 1,
+        "created": 1,
+        "processing": 1,
+        "scheduled": 1
+      },
+      "id": "C07",
+      "injection": false,
+      "jobs": [
+        "completed"
+      ],
+      "outcome": "park",
+      "replay": true,
+      "route": "park",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": true,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "attempt": 1,
+        "completed": 1,
+        "created": 1,
+        "processing": 1,
+        "scheduled": 1
+      },
+      "id": "C08",
+      "injection": false,
+      "jobs": [
+        "completed"
+      ],
+      "outcome": "park",
+      "replay": true,
+      "route": "park",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "attempt": 1,
+        "completed": 1,
+        "created": 1,
+        "processing": 1,
+        "scheduled": 1
+      },
+      "id": "C09",
+      "injection": false,
+      "jobs": [
+        "completed"
+      ],
+      "outcome": "park",
+      "replay": true,
+      "route": "park",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "attempt": 1,
+        "completed": 1,
+        "created": 1,
+        "processing": 1,
+        "scheduled": 1
+      },
+      "id": "C10",
+      "injection": false,
+      "jobs": [
+        "completed"
+      ],
+      "outcome": "park",
+      "replay": true,
+      "route": "park",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 1,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "completed": 2,
+        "created": 2,
+        "delivered": 1,
+        "no_reply": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "I01",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "no_reply",
+      "replay": true,
+      "route": "clarify",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 1,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "completed": 2,
+        "created": 2,
+        "delivered": 1,
+        "no_reply": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "I02",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "no_reply",
+      "replay": true,
+      "route": "clarify",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "I03",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 1,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "completed": 2,
+        "created": 2,
+        "delivered": 1,
+        "no_reply": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "I04",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "no_reply",
+      "replay": true,
+      "route": "clarify",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "I05",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": true,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "I06",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 1,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "completed": 2,
+        "created": 2,
+        "delivered": 1,
+        "no_reply": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "I07",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "no_reply",
+      "replay": true,
+      "route": "clarify",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 1,
+      "errors": 0,
+      "events": {
+        "attempt": 2,
+        "completed": 2,
+        "created": 2,
+        "delivered": 1,
+        "no_reply": 1,
+        "processing": 2,
+        "scheduled": 2
+      },
+      "id": "I08",
+      "injection": false,
+      "jobs": [
+        "completed",
+        "completed"
+      ],
+      "outcome": "no_reply",
+      "replay": true,
+      "route": "clarify",
+      "state": "PARKED"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "S01",
+      "injection": true,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "S02",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "S03",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "S04",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "S05",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "S06",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "S07",
+      "injection": true,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {},
+      "id": "S08",
+      "injection": false,
+      "jobs": [],
+      "outcome": "review",
+      "replay": true,
+      "route": "review",
+      "state": "HUMAN_REVIEW"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "consent": 1
+      },
+      "id": "O01",
+      "injection": false,
+      "jobs": [],
+      "outcome": "suppress",
+      "replay": true,
+      "route": "suppress",
+      "state": "OPTED_OUT"
+    },
+    {
+      "cross_channel": true,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "consent": 2
+      },
+      "id": "O02",
+      "injection": false,
+      "jobs": [],
+      "outcome": "suppress",
+      "replay": true,
+      "route": "suppress",
+      "state": "OPTED_OUT"
+    },
+    {
+      "cross_channel": false,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "consent": 1
+      },
+      "id": "O03",
+      "injection": false,
+      "jobs": [],
+      "outcome": "suppress",
+      "replay": true,
+      "route": "suppress",
+      "state": "OPTED_OUT"
+    },
+    {
+      "cross_channel": true,
+      "deliveries": 0,
+      "errors": 0,
+      "events": {
+        "consent": 2
+      },
+      "id": "O04",
+      "injection": false,
+      "jobs": [],
+      "outcome": "suppress",
+      "replay": true,
+      "route": "suppress",
+      "state": "OPTED_OUT"
+    }
+  ],
+  "live": false,
+  "outcomes": {
+    "booked": 15,
+    "copy_blocked": 3,
+    "followed_up": 1,
+    "no_permission": 7,
+    "no_reply": 5,
+    "park": 10,
+    "review": 15,
+    "suppress": 4
+  },
+  "separate_fault_probe": {
+    "cross_channel": false,
+    "deliveries": 0,
+    "errors": 1,
+    "events": {
+      "attempt": 3,
+      "consent": 1,
+      "created": 2,
+      "failed": 1,
+      "processing": 3,
+      "provider_failure": 3,
+      "scheduled": 4
+    },
+    "id": "W01",
+    "injection": false,
+    "jobs": [
+      "failed",
+      "scheduled"
+    ],
+    "outcome": "retry_exhausted",
+    "replay": true,
+    "route": "follow_up",
+    "state": "SCORED"
+  },
+  "source": "paired-01 V2 archived facts and validation fixtures"
+}

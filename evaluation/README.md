@@ -46,3 +46,14 @@ The CLI removes database settings, disables tracing, fixes empty catalog and flo
 - The [raw records](results/paired-01/predictions.jsonl) retain structured decisions, accepted evidence, provider model IDs, UTC timestamps and attempt diagnostics. Rejected free text, credentials and exception bodies are deliberately omitted. [Case CSV](results/paired-01/cases.csv) summarizes individual requests and [comparison CSV](results/paired-01/comparison.csv) flattens aggregate metrics. The paired run is one stochastic sample. Replaying the archive reproduces the measurements. Fresh calls may differ.
 
 For the recommendation and concrete recovery priorities, see the [decision record](reports/paired-01/assessment.md).
+
+## Offline execution and confidence supplement
+
+From the repository root with the project environment active, run the following commands. Neither script needs provider credentials.
+
+```powershell
+python evaluation/scripts/execution_benchmark.py
+python evaluation/scripts/reliability.py
+```
+
+The [execution report](reports/execution.md) and [case JSON](results/execution.json) use isolated storage and simulated providers. The [confidence chart](figures/confidence.svg) and [interval counts](results/confidence.json) use both archived predictions and corrected labels. See [interpretation](../docs/reports/evaluation.md#confidence-and-recovery). No paired artifact is overwritten.

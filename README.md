@@ -1,5 +1,7 @@
 # LeadPilot AI
 
+[Public repository](https://github.com/Siri3005/LeadPilot-AI) | The demo video and final submission are pending.
+
 A local operator console for a services business that receives Instagram and website enquiries. It connects repeat contacts, extracts buying signals and shows why a lead should get a consultation, follow-up or human review.
 
 **[Submission guide](docs/submission.md)** · [Four-minute demo plan](docs/product/video.md) · [Evidence and gaps](docs/product/requirements.md) · [Evaluation](docs/reports/evaluation.md)
@@ -22,7 +24,7 @@ A buyer asks about a CRM on Instagram and adds a budget on the website. Copying 
 | Cold · below 40 or explicitly low intent | Park by default to protect sales capacity. Nurture requires configuration and consent. |
 | Missing or unsafe | Ask up to two questions to limit friction. Park after 72 hours of silence with a provisional audit grade. Sensitive cases go to review. Opt-out suppresses contact. |
 
-The [rubric](docs/product/rubric.md) defines exceptions. At most three outreach deliveries are permitted per conversation revision. Requested appointment changes are separate. Some leads deliberately remain ungraded. Real Instagram transport and customer messaging are outside this MVP.
+The [rubric](docs/product/rubric.md) defines exceptions. At most three outreach deliveries are permitted per conversation revision and six per stored lead by default. Configure LEAD_OUTREACH_LIMIT consistently across workers. See [counting rules](docs/architecture/actions.md#outreach-ceiling). Some leads deliberately remain ungraded. Real Instagram transport and customer messaging are outside this MVP.
 
 ## Architecture
 
@@ -85,6 +87,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\console.ps1 -M
 
 Choose one launch command. It installs locked frontend packages and builds the UI. Choose a temporary 12–256 character passphrase at the masked prompt, open [the console](http://127.0.0.1:8765) and sign in. Check the workspace banner before writing. Stop with Ctrl+C.
 
+The [supplementary offline benchmark](evaluation/reports/execution.md) replays 60 archived V2 cases through simulated execution. The [confidence analysis](docs/reports/evaluation.md#confidence-and-recovery) separates routed cases from confirmed human recovery.
+
 ## Offline checks
 
 Use a fresh shell without live test flags or a test database. PostgreSQL integration requires a separate disposable local database. Never point tests at hosted CRM.
@@ -94,6 +98,8 @@ Push-Location backend
 ..\.venv\Scripts\python.exe -m pytest -q
 Pop-Location
 .\.venv\Scripts\python.exe -m pytest evaluation/scripts -q
+./.venv/Scripts/python.exe evaluation/scripts/execution_benchmark.py
+./.venv/Scripts/python.exe evaluation/scripts/reliability.py
 npm.cmd ci --prefix frontend
 npm.cmd --prefix frontend run lint
 npm.cmd --prefix frontend run build

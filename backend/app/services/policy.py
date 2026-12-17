@@ -11,6 +11,7 @@ from app.schemas.qualification import Run
 from app.services.context import snapshot
 
 MARKETING = {"follow_up", "nurture"}
+OUTREACH = MARKETING | {"clarify", "offer"}
 ACTIVE = {"scheduled", "proposed", "processing", "awaiting_confirmation"}
 
 
@@ -42,6 +43,25 @@ def permission(tx: Session, lead_id: UUID) -> bool:
     return bool(records and records[-1].details["marketing"])
 
 
+def outreach_available(tx: Session, lead_id: UUID, revision: str) -> bool:
+    """Read committed deliveries under the same write lock used for sending."""
+    try:
+        limit = int(os.getenv("LEAD_OUTREACH_LIMIT", "6"))
+    except ValueError:
+        return False
+    sent = tx.find(Event, lead_id=lead_id, event="delivered")
+    if sum(e.details.get("revision") == revision for e in sent) >= 3:
+        return False
+    # Join historical deliveries to jobs. Unknown provenance counts conservatively.
+    transactional = {
+        job.id
+        for job in tx.find(Action, lead_id=lead_id)
+        if job.kind in {"book", "move", "cancel"}
+        or (job.kind == "offer" and job.payload.get("meeting"))
+    }
+    return sum(e.action_id not in transactional for e in sent) < limit
+
+
 def eligible(tx: Session, a: Action) -> bool:
     if a.kind == "cancel":
         return True
@@ -58,13 +78,11 @@ def eligible(tx: Session, a: Action) -> bool:
     if a.kind in MARKETING and s["lead"].status in {Status.PARKED, Status.MEETING_BOOKED}:
         return False
     if (
-        a.kind in {"follow_up", "nurture", "clarify", "offer"}
+        a.kind in OUTREACH
         and a.state != "awaiting_confirmation"
         and not a.payload.get("meeting")
     ):
-        sent = tx.find(Event, lead_id=a.lead_id, event="delivered")
-        if sum(e.details.get("revision") == a.revision for e in sent) >= 3:
-            return False
+        return outreach_available(tx, a.lead_id, a.revision)
     return True
 
 
@@ -107,6 +125,16 @@ def plan(tx: Session, run: Run) -> list[Action]:
     result = []
 
     def add(kind, delay=timedelta(), seq="1", proposed=False, **extra):
+        # Keep the qualification even when no further outreach is allowed.
+        if kind in OUTREACH and not outreach_available(tx, lid, rev):
+            tx.add(
+                Event(
+                    lead_id=lid,
+                    event="outreach_limited",
+                    details={"revision": rev, "kind": kind},
+                )
+            )
+            return
         result.append(
             enqueue(tx, lid, rev, kind, seq, at + delay, {"run": str(run.id), **extra}, proposed)
         )

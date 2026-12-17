@@ -28,3 +28,9 @@ The [offline audit](../../evaluation/results/rubric.json) passed each annotated 
 In development case H92, removing authority alone drops 80 to 70. On the held-out Hot cases, masking authority alone changes 9/15 to Warm. Masking urgency alone changes 6/15 to Warm. Removing budget, currency or timeline separately defers all 15 each time. With no floors, known amounts receive 15 of 25 regardless of magnitude. Contact is supplied throughout. These interventions describe sensitivity, not causal business outcomes.
 
 Keep the existing bands for this comparison. Test an expedited human queue for near-threshold explicit buyers and high-intent cases missing one critical answer on new development examples. Ask a targeted question before increasing a grade. Validate with human labels, false-positive cost and eventual conversions on a fresh holdout before changing any threshold.
+
+## Grades and safety precedence
+
+A final commercial grade uses validated evidence and policy overrides. A score can be present on a reviewed run without authorizing any action. A missing critical fact can leave points without a grade. After 72 hours of unanswered clarification the worker parks the lead and records a provisional Warm grade for buying intent or a consultation request, otherwise Cold. The audit entry does not replace the original qualification.
+
+Sensitive intake, identity conflicts and exhausted validation can bypass scoring altogether. Human review blocks autonomous commercial action until an authorized resolution. Opt-out suppresses outreach independently of any commercial potential. See [observed recovery limits](../reports/evaluation.md#confidence-and-recovery).

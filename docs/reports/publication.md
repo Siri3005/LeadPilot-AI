@@ -1,6 +1,6 @@
 # Pre-publication review | 17 December 2026
 
-**Release status.** Local only. Publication requires explicit approval. No repository license has been selected.
+**Published on 17 December 2026.** [Public repository](https://github.com/Siri3005/LeadPilot-AI) was verified anonymously at commit 1cf4114. No license was added. The pre-publication review and release checklist below describe that original release. Later local refinements require separate approval before pushing.
 
 ## Phase 7.5 history cleanup
 
@@ -10,7 +10,7 @@ Seven historical versions of the database guide contained a workstation-specific
 
 The prior branch history is no longer reachable from local references or reflogs. The two local tooling tree references already used the sanitized guide. Git integrity checks passed. This is a publication cleanup, not a secure erase of local storage. Publish only the reviewed main branch. Do not mirror repository internals or upload a working-directory archive.
 
-## Proposed GitHub metadata
+## Published GitHub metadata
 
 - **Name** — LeadPilot-AI
 - **Description** — An agentic AI lead qualification and CRM automation platform with Gemini, LangGraph, Supabase and Google Calendar integration.
@@ -18,7 +18,7 @@ The prior branch history is no longer reachable from local references or reflogs
 
 ## Scope and findings
 
-The Phase 7.5 rescan found no configured secret or workstation path in publishable history. The nine distinct screenshot objects matched the previously inspected images. All three approved PDF files retained their exact bytes. Local rendering checked the README, submission guide, six screenshots and four diagrams. A sandbox check with provider credentials removed returned 20 seeded leads and opened the evaluation archive. GitHub-hosted rendering and anonymous downloads still require a published repository.
+The Phase 7.5 rescan found no configured secret or workstation path in publishable history. The nine distinct screenshot objects matched the previously inspected images. All three approved PDF files retained their exact bytes. Local rendering checked the README, submission guide, six screenshots and four diagrams. A sandbox check with provider credentials removed returned 20 seeded leads and opened the evaluation archive. After publication, anonymous cloning, rendered README and index checks, and document downloads passed. All 186 published file hashes matched the reviewed tree.
 
 - Reviewed the nine pre-documentation commits, including reachable and reflog object content, path inventory, commit messages and author metadata. The author uses a no-reply address. Git still exposes the author display name and timestamps.
 - Compared current configured database and API values, Google client and token material and the private calendar identifier against repository content without emitting their values. Checked common key, authenticated URI, OAuth, JWT, private-key and Meet URL patterns. Matches were construction code, examples, fixture inputs and a calendar suffix check. No real Meet URL was identified.
@@ -32,7 +32,7 @@ Reviewed the frontend lockfile and installed Python package license metadata. Re
 
 No repository license was added. Confirm ownership and assignment publication rights first. Preserve third-party notices, check bundled fonts, icons and binary redistribution obligations separately before shipping a built archive. This metadata review does not grant rights to the private brief or constitute a legal opinion.
 
-## Release checklist
+## Original release checklist (historical)
 
 1. Review the [matrix](../product/requirements.md), accuracy claims, author metadata, historical path and screenshots. Confirm the deadline and any restrictions on public code.
 2. Keep the repository unlicensed for this release. If a real credential is later found, stop publication and revoke or rotate it before cleanup.

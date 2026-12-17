@@ -1,0 +1,97 @@
+{
+  "v1": {
+    "bands": [
+      {
+        "correct": 1,
+        "interval": "0 to <0.55",
+        "mean": 0.1325,
+        "n": 4,
+        "observed": 0.25,
+        "reviews": [
+          "I04",
+          "H05",
+          "I05",
+          "H15"
+        ]
+      },
+      {
+        "correct": 8,
+        "interval": "0.55 to <0.85",
+        "mean": 0.768,
+        "n": 10,
+        "observed": 0.8,
+        "reviews": [
+          "I06"
+        ]
+      },
+      {
+        "correct": 27,
+        "interval": "0.85 to 1",
+        "mean": 0.9318,
+        "n": 34,
+        "observed": 0.7941,
+        "reviews": []
+      }
+    ],
+    "hot_exceptions": {
+      "H05": "review",
+      "H08": "clarify",
+      "H15": "review"
+    },
+    "hot_grades": 14,
+    "hot_routes": {
+      "clarify": 1,
+      "consultation": 12,
+      "review": 2
+    },
+    "unavailable": {
+      "bypass": 12
+    }
+  },
+  "v2": {
+    "bands": [
+      {
+        "correct": 2,
+        "interval": "0 to <0.55",
+        "mean": 0.0,
+        "n": 2,
+        "observed": 1.0,
+        "reviews": [
+          "I05",
+          "I06"
+        ]
+      },
+      {
+        "correct": 11,
+        "interval": "0.55 to <0.85",
+        "mean": 0.765,
+        "n": 12,
+        "observed": 0.9167,
+        "reviews": [
+          "I03"
+        ]
+      },
+      {
+        "correct": 28,
+        "interval": "0.85 to 1",
+        "mean": 0.9307,
+        "n": 30,
+        "observed": 0.9333,
+        "reviews": []
+      }
+    ],
+    "hot_exceptions": {
+      "H05": "review",
+      "H12": "review"
+    },
+    "hot_grades": 13,
+    "hot_routes": {
+      "consultation": 13,
+      "review": 2
+    },
+    "unavailable": {
+      "bypass": 12,
+      "invalid": 4
+    }
+  }
+}

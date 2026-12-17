@@ -24,4 +24,4 @@ After mandatory checks pass, consider an operator audit timeline, funnel analyti
 
 ## Phase 7 submission readiness
 
-[Review package](docs/submission.md) prepared locally. Public hosting, final recording, candidate review and submission remain pending.
+[Public repository](https://github.com/Siri3005/LeadPilot-AI) published. The [review package](docs/submission.md) includes archived execution and confidence analysis. Video recording and final submission remain pending.

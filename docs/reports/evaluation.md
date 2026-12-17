@@ -1,5 +1,7 @@
 # Does the more detailed prompt improve the next action?
 
+[Public repository](https://github.com/Siri3005/LeadPilot-AI) · [Execution supplement](../../evaluation/reports/execution.md) · [Confidence and recovery](#confidence-and-recovery)
+
 **Keep V2 under supervision.** It routed 53 of 60 cases correctly, five more than V1. It also missed more Hot grades and almost doubled estimated cost per case. An operator must be available to recover failed extractions.
 
 ## Design and ground truth
@@ -37,3 +39,32 @@ Costs use the archived paid-tier estimate, excluding unreported usage, smoke run
 V1 graded H15 Hot but routed a corrected deadline to review. V2 better recognized exploratory intent overall, yet promoted W04 and W10 to Hot. Both versions confused urgent comparison with commitment on W10. V2 improved non-null extraction while the unsupported-value proxy worsened from 6/231 to 20/263. Protect buyer recall by surfacing failed cases for prompt review and measuring recovery time. A review is not a booking.
 
 [Full metric tables](../../evaluation/reports/paired-01/report.md) · [Individual errors](../../evaluation/reports/paired-01/failures.md) · [Decision analysis](../../evaluation/reports/paired-01/assessment.md) · [Lab screenshot](../screenshots/evaluation.png)
+
+## From a planned action to execution
+
+The [supplement](../../evaluation/reports/execution.md) reconstructs V2 extraction results for the 60 cases and exercises the production graph and action executor offline. Rejected bodies are represented by evidence-validation fixtures. The original paired predictions and metrics remain unchanged. These runs measure whether a selected action executes under controlled conditions. They add no new accuracy observations.
+
+All 15 consultation routes produced one simulated booking each after explicit synthetic confirmation. These include W04 and W10, both false positives. Among 11 follow-up routes, seven lacked active permission. Of the four permitted cases, only W01 completed both personalized messages. The other three hit the service wording allowlist. Their first jobs failed safely and their dependent second jobs stayed scheduled. Review unsupported service terms with the business before extending approved copy.
+
+Ten Cold cases parked, five silent conversations received provisional audit grades, 15 went to review and four opted out. All nine cross-channel identities matched and replaying each final webhook changed no stored records. A separate retry probe reached the error queue. See [case outcomes](../../evaluation/results/execution.json) and [offline commands](../../evaluation/README.md#offline-execution-and-confidence-supplement).
+
+## Confidence and recovery
+
+Correctness requires the expected route and, where a commercial grade was annotated, that grade too. Confidence is an evidence-quality heuristic. The same bins as the paired analysis are used below. Missing values are excluded from bins and retained in the original benchmark denominators.
+
+| Prompt | Confidence interval | Cases | Mean confidence | Correct decisions | Sent to review |
+|---|---|---:|---:|---:|---:|
+| V1 | Below 0.55 | 4 | 13.25% | 1/4 (25%) | 4 |
+| V1 | 0.55 to below 0.85 | 10 | 76.80% | 8/10 (80%) | 1 |
+| V1 | 0.85 through 1 | 34 | 93.18% | 27/34 (79.4%) | 0 |
+| V2 | Below 0.55 | 2 | 0% | 2/2 (100%) | 2 |
+| V2 | 0.55 to below 0.85 | 12 | 76.50% | 11/12 (91.7%) | 1 |
+| V2 | 0.85 through 1 | 30 | 93.07% | 28/30 (93.3%) | 0 |
+
+![Mean heuristic versus observed correctness by interval](../../evaluation/figures/confidence.svg)
+
+Twelve guarded cases per version bypassed inference. Four additional V2 validation failures had no confidence. The two low-confidence V2 cases, I05 and I06, correctly went to review. This measures routing safety, not extraction certainty. V1 low-confidence reviews included two Hot cases and a case labeled for clarification. High confidence still allowed seven V1 and two V2 decision errors.
+
+V1 identified 14 of 15 Hot grades but only 12 reached consultation. H05 and H15 went to review and H08 to clarification. V2 identified 13 Hot grades and routed all 13 to consultation. H05 and H12 went to review without a grade. A reviewer could recover them, but neither recovery nor conversion was observed. V2 was retained for better overall routing and direct consultation coverage, conditional on staffed review.
+
+One additional Hot error changes recall by 6.7 points. These small synthetic groups share the same AI-assisted annotation policy. No confidence model was fitted and no threshold was changed. [Interval results](../../evaluation/results/confidence.json)
