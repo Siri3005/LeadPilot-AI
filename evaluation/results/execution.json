@@ -365,6 +365,7 @@
       "state": "MEETING_BOOKED"
     },
     {
+      "copy_mode": "category",
       "cross_channel": false,
       "deliveries": 2,
       "errors": 0,
@@ -442,28 +443,29 @@
       "state": "MEETING_BOOKED"
     },
     {
+      "copy_mode": "category",
       "cross_channel": true,
-      "deliveries": 0,
-      "errors": 1,
+      "deliveries": 2,
+      "errors": 0,
       "events": {
-        "attempt": 1,
+        "attempt": 2,
+        "completed": 2,
         "consent": 1,
         "created": 2,
-        "failed": 1,
-        "processing": 1,
-        "provider_failure": 1,
+        "delivered": 2,
+        "processing": 2,
         "scheduled": 2
       },
       "id": "W05",
       "injection": false,
       "jobs": [
-        "failed",
-        "scheduled"
+        "completed",
+        "completed"
       ],
-      "outcome": "copy_blocked",
+      "outcome": "followed_up",
       "replay": true,
       "route": "follow_up",
-      "state": "SCORED"
+      "state": "PARKED"
     },
     {
       "cross_channel": false,
@@ -544,28 +546,29 @@
       "state": "MEETING_BOOKED"
     },
     {
+      "copy_mode": "category",
       "cross_channel": true,
-      "deliveries": 0,
-      "errors": 1,
+      "deliveries": 2,
+      "errors": 0,
       "events": {
-        "attempt": 1,
+        "attempt": 2,
+        "completed": 2,
         "consent": 1,
         "created": 2,
-        "failed": 1,
-        "processing": 1,
-        "provider_failure": 1,
+        "delivered": 2,
+        "processing": 2,
         "scheduled": 2
       },
       "id": "W11",
       "injection": false,
       "jobs": [
-        "failed",
-        "scheduled"
+        "completed",
+        "completed"
       ],
-      "outcome": "copy_blocked",
+      "outcome": "followed_up",
       "replay": true,
       "route": "follow_up",
-      "state": "SCORED"
+      "state": "PARKED"
     },
     {
       "cross_channel": false,
@@ -581,28 +584,29 @@
       "state": "SCORED"
     },
     {
+      "copy_mode": "category",
       "cross_channel": false,
-      "deliveries": 0,
-      "errors": 1,
+      "deliveries": 2,
+      "errors": 0,
       "events": {
-        "attempt": 1,
+        "attempt": 2,
+        "completed": 2,
         "consent": 1,
         "created": 2,
-        "failed": 1,
-        "processing": 1,
-        "provider_failure": 1,
+        "delivered": 2,
+        "processing": 2,
         "scheduled": 2
       },
       "id": "W13",
       "injection": false,
       "jobs": [
-        "failed",
-        "scheduled"
+        "completed",
+        "completed"
       ],
-      "outcome": "copy_blocked",
+      "outcome": "followed_up",
       "replay": true,
       "route": "follow_up",
-      "state": "SCORED"
+      "state": "PARKED"
     },
     {
       "cross_channel": false,
@@ -1169,8 +1173,7 @@
   "live": false,
   "outcomes": {
     "booked": 15,
-    "copy_blocked": 3,
-    "followed_up": 1,
+    "followed_up": 4,
     "no_permission": 7,
     "no_reply": 5,
     "park": 10,
@@ -1183,9 +1186,11 @@
     "errors": 1,
     "events": {
       "attempt": 3,
+      "cancelled": 1,
       "consent": 1,
       "created": 2,
       "failed": 1,
+      "prerequisite_blocked": 1,
       "processing": 3,
       "provider_failure": 3,
       "scheduled": 4
@@ -1194,7 +1199,7 @@
     "injection": false,
     "jobs": [
       "failed",
-      "scheduled"
+      "cancelled"
     ],
     "outcome": "retry_exhausted",
     "replay": true,

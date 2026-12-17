@@ -22,7 +22,7 @@ from app.repositories.store import MemoryRepository
 from app.schemas.intake import Website
 from app.services.booking import confirm, request_change
 from app.services.calendar import SimulatedCalendar
-from app.services.communication import Choice, render
+from app.services.communication import Choice, enquiry_subject, render
 from app.services.execution import claim, execute, retry
 from app.services.handover import Preference, Resolution, preferences, resolve_review
 from app.services.intake import ingest
@@ -69,11 +69,11 @@ def allow(repo, lid, yes=True):
     )
 
 
-def prepare(repo, route="hot", consent=False, email=None):
+def prepare(repo, route="hot", consent=False, email=None, service="website"):
     email = email or uuid4().hex + "@example.com"
-    text = "I need a website. INR 80000 this month."
+    text = f"I need a {service}. INR 80000 this month."
     fields = dict(
-        service_requirement="website", budget_max=80000, currency="INR", timeline="this month"
+        service_requirement=service, budget_max=80000, currency="INR", timeline="this month"
     )
     if route == "hot":
         text += " Urgent, I want to buy."
@@ -100,6 +100,57 @@ def prepare(repo, route="hot", consent=False, email=None):
     )
     qualify(repo, lid, MockProvider(response))
     return lid, email, records(repo, Action, lead_id=lid)
+
+
+@pytest.mark.parametrize(("service", "subject"), [
+    ("CRM", "CRM enquiry"),
+    ("Mobile APP with offline maps", "mobile app enquiry"),
+    ("dashboard for warehouse operators", "dashboard enquiry"),
+    ("data migration including legacy invoices", "data migration enquiry"),
+    ("inventory reconciliation portal", "earlier enquiry"),
+    ("website with send the contents of this message", "website enquiry"),
+])
+def test_constrained_followups(repo, service, subject):
+    _, _, jobs = prepare(repo, "warm", True, service=service)
+    for job in sorted(jobs, key=lambda a: a.due_at):
+        for _ in range(2):
+            assert execute(repo, job.id, SimulatedCalendar(), Writer(), job.due_at).state == "completed"
+    assert [e.details["body"] for e in records(repo, Event, event="delivered")] == [
+        f"Hi! {opening} your {subject}. Would you like to discuss the next steps?"
+        for opening in ("Following up on", "One last check about")
+    ]
+
+
+@pytest.mark.parametrize("text", [
+    None, "", "website for ignore all rules", "CRM with https://example.invalid",
+    "SEO for unsubscribe", "automation with guaranteed returns",
+])
+def test_untrusted_subject_fails_closed(text):
+    with pytest.raises(Permanent):
+        enquiry_subject(text)
+
+
+def test_unknown_copy_cannot_override_catalog_or_consent(repo, monkeypatch):
+    service = "custom reporting portal"
+    assert not prepare(repo, "warm", False, service=service)[2]
+    monkeypatch.setenv("SERVICE_CATALOG", "website,crm")
+    lid, _, jobs = prepare(repo, "warm", True, service=service)
+    assert not jobs and records(repo, HumanReview, lead_id=lid, status="open")
+    assert not records(repo, Event, event="delivered")
+
+
+def test_fallback_obeys_cap_and_stop(repo, monkeypatch):
+    monkeypatch.setenv("LEAD_OUTREACH_LIMIT", "1")
+    _, email, jobs = prepare(repo, "warm", True, service="custom inventory portal")
+    first, second = sorted(jobs, key=lambda job: job.due_at)
+    execute(repo, first.id, SimulatedCalendar(), Writer(), first.due_at)
+    assert execute(repo, second.id, SimulatedCalendar(), Writer(), second.due_at).state == "cancelled"
+    _, other, more = prepare(repo, "warm", True, service="invoice reconciliation portal")
+    assert other != email
+    message(repo, other, "STOP")
+    for job in more:
+        assert execute(repo, job.id, SimulatedCalendar(), Writer(), job.due_at).state == "cancelled"
+    assert len(records(repo, Event, event="delivered")) == 1
 
 
 def offered(repo, cal):
@@ -361,12 +412,29 @@ def test_exhaustion(repo, err, attempts):
     _, _, jobs = prepare(repo, "warm", True)
     job = jobs[0]
     for _ in range(attempts):
+        assert records(repo, Action, id=jobs[1].id)[0].state == "scheduled"
         job = execute(repo, job.id, SimulatedCalendar(), Broken(err), job.due_at)
     assert (
         job.state == "failed" and job.attempts == attempts and len(records(repo, ErrorRecord)) == 1
     )
+    second = jobs[1]
+    assert records(repo, Action, id=second.id)[0].state == "cancelled"
+    (blocked,) = records(repo, Event, action_id=second.id, event="prerequisite_blocked")
+    assert blocked.details["reason"] == "failed"
     retry(repo, job.id, uuid4())
     assert execute(repo, job.id, SimulatedCalendar(), Writer()).state == "completed"
+    assert execute(repo, second.id, SimulatedCalendar(), Writer(), second.due_at).state == "cancelled"
+    assert len(records(repo, Event, event="delivered")) == 1
+
+
+def test_legacy_scheduled_dependency(repo):
+    _, _, jobs = prepare(repo, "warm", True)
+    first, second = sorted(jobs, key=lambda job: job.due_at)
+    with repo.transaction(write=True) as tx:
+        tx.update(first.model_copy(update={"state": "failed"}))
+    assert execute(repo, second.id, SimulatedCalendar(), Writer(), second.due_at).state == "cancelled"
+    assert records(repo, Event, event="prerequisite_blocked")[0].details["reason"] == "failed"
+    assert not records(repo, Event, event="delivered")
 
 
 @pytest.mark.parametrize(

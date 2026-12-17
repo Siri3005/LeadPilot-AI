@@ -20,6 +20,11 @@ MAX_ATTEMPTS = 3
 EXTERNAL = {"book", "move", "cancel"}
 
 
+def cancel_dependent(tx: Session, job: Action, reason: str) -> Action:
+    audit(tx, job, "prerequisite_blocked", reason=reason, prerequisite_step=1)
+    return update(tx, job, "cancelled")
+
+
 def claim(repo: Repository, key: UUID, at: datetime) -> tuple[Action, bool]:
     with repo.transaction(write=True) as tx:
         a = one(tx, Action, key)
@@ -29,7 +34,12 @@ def claim(repo: Repository, key: UUID, at: datetime) -> tuple[Action, bool]:
         if not eligible(tx, a):
             return update(tx, a, "cancelled"), False
         if a.kind == "follow_up" and a.payload["step"] == 2:
-            first = tx.find(Action, action_key=f"{a.lead_id}:{a.revision}:follow_up:1")[0]
+            prior = tx.find(Action, action_key=f"{a.lead_id}:{a.revision}:follow_up:1")
+            if not prior:
+                return cancel_dependent(tx, a, "missing"), False
+            first = prior[0]
+            if first.state in {"failed", "unknown", "cancelled"}:
+                return cancel_dependent(tx, a, first.state), False
             if first.state != "completed":
                 return a, False
             delivered = datetime.fromisoformat(
@@ -61,7 +71,12 @@ def dead(tx: Session, a: Action, state: str) -> Action:
             lead_id=a.lead_id, correlation_id=a.id, code="action_" + state, attempts=a.attempts
         )
     )
-    return update(tx, a, state)
+    failed = update(tx, a, state)
+    if a.kind == "follow_up" and a.payload.get("step") == 1:
+        for job in tx.find(Action, action_key=f"{a.lead_id}:{a.revision}:follow_up:2"):
+            if job.state == "scheduled":
+                cancel_dependent(tx, job, state)
+    return failed
 
 
 def execute(

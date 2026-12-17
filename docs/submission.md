@@ -11,7 +11,7 @@ Start with the [project overview and setup](../README.md), then follow one enqui
 | 3 | [Prompt pack](../prompts/README.md) · [JSON Schema](../prompts/schema.json) | Compare both prompt pairs, repair and follow-up constraints |
 | 4 | [Scoring rubric](product/rubric.md) · [one-page PDF](product/rubric.pdf) | Recalculate a grade and check overrides |
 | 5 | [Evaluation report](reports/evaluation.md) · [metrics JSON](../evaluation/results/paired-01/metrics.json) | Inspect denominators, Hot recall and failures |
-| 5a | [Offline execution](../evaluation/reports/execution.md) and [case JSON](../evaluation/results/execution.json) | Simulated outcomes and delivery gaps |
+| 5a | [Offline execution](../evaluation/reports/execution.md) and [case JSON](../evaluation/results/execution.json) | [Baseline](../evaluation/reports/execution-before.md) versus corrected Warm delivery on the same cases |
 | 5b | [Confidence analysis](reports/evaluation.md#confidence-and-recovery) and [chart](../evaluation/figures/confidence.svg) | Decision reliability and recovery limits |
 | 6 | [Hosted verification](reports/phase-6-5.md) · [screenshots](screenshots/) | Distinguish provider evidence from simulations |
 | 7 | [Reflection](reports/reflection.md) · [print copy](reports/reflection.pdf) · [AI disclosure](../AI_ASSISTANCE.md) | Trade-offs, limits and next experiment |

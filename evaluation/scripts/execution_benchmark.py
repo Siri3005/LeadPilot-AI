@@ -17,7 +17,7 @@ from app.schemas.intake import Instagram, Website
 from app.schemas.qualification import Run
 from app.services.booking import confirm
 from app.services.calendar import SimulatedCalendar
-from app.services.communication import SERVICES, Choice, render
+from app.services.communication import Choice, render
 from app.services.execution import execute
 from app.services.handover import Preference, preferences
 from app.services.intake import ingest
@@ -168,31 +168,28 @@ def replay(case: dict, row: dict, fault: bool = False) -> dict:
                     job.state == "failed" and len(records(ErrorRecord)) == 1,
                     "error queue",
                 )
+                check(process(jobs[1]).state == "cancelled", "dependent cancellation")
+                blocked = records(Event, event="prerequisite_blocked")
+                check(
+                    len(blocked) == 1 and blocked[0].details["reason"] == "failed",
+                    "prerequisite audit",
+                )
                 outcome = "retry_exhausted"
             else:
                 results = [process(job) for job in jobs]
-                service = SERVICES.get(
-                    result.data.facts.service_requirement.strip().lower()
+                check(
+                    all(a.state == "completed" for a in results), "follow-up execution"
                 )
-                if service:
-                    check(
-                        all(a.state == "completed" for a in results),
-                        "follow-up execution",
+                for job in jobs:
+                    process(job)
+                sent = records(Event, event="delivered")
+                check(len(sent) == 2 and not records(ErrorRecord), "delivery replay")
+                for step, event in enumerate(sent, 1):
+                    expected_body = render(
+                        Choice(greeting="Hi", question="next"), result, step
                     )
-                    sent = records(Event, event="delivered")
-                    check(
-                        len(sent) == 2
-                        and all(service in e.details["body"] for e in sent),
-                        "copy",
-                    )
-                    outcome = "followed_up"
-                else:
-                    check(
-                        [a.state for a in results] == ["failed", "scheduled"]
-                        and len(records(ErrorRecord)) == 1,
-                        "unsupported service",
-                    )
-                    outcome = "copy_blocked"
+                    check(event.details["body"] == expected_body, "approved copy")
+                outcome = "followed_up"
     elif route == "clarify":
         check(1 <= len(result.data.questions) <= 2, "questions")
         check(jobs[1].due_at == result.created_at + timedelta(hours=72), "timeout")
@@ -232,6 +229,15 @@ def replay(case: dict, row: dict, fault: bool = False) -> dict:
         "outcome": outcome,
         "state": state,
         "deliveries": len(sent),
+        **(
+            {
+                "copy_mode": "generic"
+                if "your earlier enquiry." in sent[0].details["body"]
+                else "category"
+            }
+            if outcome == "followed_up"
+            else {}
+        ),
         "cross_channel": len({m["channel"] for m in case["messages"]}) > 1,
         "injection": "injection" in case["tags"],
         "replay": True,
@@ -282,6 +288,10 @@ def benchmark() -> dict:
 
 def markdown(report: dict) -> str:
     rows = report["cases"]
+    baseline = json.loads((run.BASE / "results/execution-before.json").read_bytes())
+    prior = baseline["outcomes"]
+    current = report["outcomes"]
+    categories = sum(r.get("copy_mode") == "category" for r in rows)
     lines = [
         "# Archived V2 execution benchmark",
         "",
@@ -308,9 +318,19 @@ def markdown(report: dict) -> str:
         "",
         "Bookings include repeated confirmation and job replay checks. These are predicted consultation routes, including false positives. A simulated booking does not establish buyer conversion. Parked Cold cases use the default nurture-off policy. Clarification silence ends in a provisional grade after 72 hours.",
         "",
-        "Review, opt-out and missing or withdrawn permission intentionally preclude downstream delivery. Only the approved service wording can be sent. W01 received both messages at 24 and 72 hours. W05, W11 and W13 failed closed on unsupported service text. Each first job entered the error queue and the second remained scheduled behind it. This is a delivery gap, even though the safety checks passed.",
+        "## Warm delivery comparison",
         "",
-        "A separate W01 fault probe exhausted three transient attempts with backoff, wrote one error record and delivered nothing. It is excluded from the 60 cases. See the [decision analysis](../../docs/reports/evaluation.md) for the live benchmark and confidence results.",
+        "The [baseline report](execution-before.md) and [original results](../results/execution-before.json) informed this fix. This is a regression replay of the same cases, not independent held-out evidence.",
+        "",
+        "| Observed outcome | Before | After |",
+        "|---|---:|---:|",
+        f"| Both messages completed | {prior['followed_up']} | {current['followed_up']} |",
+        f"| Blocked by copy policy | {prior['copy_blocked']} | {current.get('copy_blocked', 0)} |",
+        f"| No active permission | {prior['no_permission']} | {current['no_permission']} |",
+        "",
+        f"Of the completed sequences, {categories} used approved category labels. Delivery occurred at 24 and 72 simulated hours. W05, W11 and W13 previously failed on descriptive service text. The revised template never copies free-form qualifiers. Replaying each completed job produced no extra delivery.",
+        "",
+        "A separate W01 fault probe exhausted three transient attempts with backoff, wrote one error record and delivered nothing. The dependent second job was cancelled with an audited prerequisite failure. It is excluded from the 60 cases. See the [decision analysis](../../docs/reports/evaluation.md) for the live benchmark and confidence results.",
     ]
     return "\n".join(lines) + "\n"
 

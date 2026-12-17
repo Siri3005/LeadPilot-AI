@@ -9,7 +9,7 @@ from typing import Literal, Protocol
 from pydantic import BaseModel, ConfigDict
 
 from app.core.config import ROOT
-from app.guardrails.intake import RISK, redact
+from app.guardrails.intake import RISK, STOP, redact
 from app.models.actions import Action, Event, Permanent, Retryable
 from app.models.domain import Message
 from app.repositories.store import Session
@@ -27,6 +27,13 @@ SERVICES = {
     "seo": "SEO",
     "app development": "app",
     "web design": "web design",
+    "online store": "online store",
+    "store": "store",
+    "newsletter": "newsletter",
+    "integration": "integration",
+    "api integration": "API integration",
+    "dashboard": "dashboard",
+    "data migration": "data migration",
 }
 QUESTIONS = {
     "scope": "What would you like to prioritise first?",
@@ -45,12 +52,21 @@ class Writer(Protocol):
     def compose(self, run: Run, messages: list[Message], step: int) -> tuple[str, dict]: ...
 
 
-def render(choice: Choice, run: Run, step: int) -> str:
-    service = SERVICES.get((run.data.facts.service_requirement or "").strip().casefold())
-    if not service:
+def enquiry_subject(description: str | None) -> str:
+    """Select fixed copy only. Category recognition never grants service eligibility."""
+    text = " ".join((description or "").casefold().split())
+    if not text or RISK.search(text) or STOP.search(text) or re.search(r"https?://|www\.", text):
         raise Permanent
+    # Match a complete category before an optional qualifier. Never interpolate the qualifier.
+    head = re.split(r" (?:for|with|including|to support) ", text, maxsplit=1)[0]
+    category = SERVICES.get(head)
+    return f"{category} enquiry" if category else "earlier enquiry"
+
+
+def render(choice: Choice, run: Run, step: int) -> str:
+    subject = enquiry_subject(run.data.facts.service_requirement)
     opening = "Following up on" if step == 1 else "One last check about"
-    return f"{choice.greeting}! {opening} your {service} enquiry. {QUESTIONS[choice.question]}"
+    return f"{choice.greeting}! {opening} your {subject}. {QUESTIONS[choice.question]}"
 
 
 class GeminiWriter:

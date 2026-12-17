@@ -69,3 +69,7 @@ Codex read the private assignment, mapped requirements to code and evidence, dra
 ## Final compliance refinement after publication
 
 Codex implemented a cross-revision outreach cap using the existing transactional ledger, created offline execution and confidence analyses, added regression checks and updated publication status. The execution fixtures reconstruct archived fields and substitute synthetic validation failures where raw replies were discarded. No live evaluation, hosted operation or change to the original prompts, thresholds or paired data was needed. The candidate reviews these local changes before any push.
+
+## Warm follow-up correction
+
+Codex used the three blocked sequences in the archived execution baseline to diagnose exact service matching and dependent job handling. It implemented constrained category wording, a neutral fallback, audited cancellation and fresh synthetic tests. The rerun uses the same archived inputs and is a regression comparison. No live prompt comparison or external delivery was performed.
