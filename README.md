@@ -2,7 +2,19 @@
 
 Prewise 48-hour AI Engineer evaluation. The goal is to turn Instagram and website enquiries into qualified CRM leads, follow-ups and consultation bookings with human oversight.
 
-**Phase 4** adds durable actions, consent, simulated Instagram and website delivery, operator handover and calendar booking. Phase 4.5 verified one real Google Calendar consultation with a provider-issued Meet link on a dedicated calendar. The approved event was cancelled and the CRM history retained. The React starter is unchanged.
+## Phase 6 operator console
+
+After the Python setup below, run from the project root in PowerShell.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\console.ps1
+```
+
+Choose a temporary passphrase when prompted, open [LeadPilot AI](http://127.0.0.1:8765) and sign in. This builds React and starts the local API and action worker together. The isolated workspace replays 20 synthetic conversations with simulated enquiry dates. New qualifications use Gemini. Booking and delivery are simulated. Stop with Ctrl+C. See the [architecture and security notes](docs/architecture/console.md) and [30-minute demo](docs/product/demo.md).
+
+![Synthetic operator overview](docs/screenshots/overview.png)
+
+**Phase 4** adds durable actions, consent, simulated Instagram and website delivery, operator handover and calendar booking. Phase 4.5 verified one real Google Calendar consultation with a provider-issued Meet link on a dedicated calendar. The approved event was cancelled and the CRM history retained. The Phase 6 console defaults to isolated storage.
 
 ## Phase 5 evaluation
 
@@ -36,14 +48,7 @@ $server = Start-Process ..\.venv\Scripts\python.exe -ArgumentList "-m uvicorn ap
 
 Open [health](http://127.0.0.1:8000/health) for HTTP 200 and `{"status":"ok"}`. This checks process liveness only. [API docs](http://127.0.0.1:8000/docs) are available locally.
 
-Start the UI from the root in a second terminal.
-
-```powershell
-cd frontend
-npm.cmd run dev -- --host 127.0.0.1
-```
-
-Open the printed URL, normally [localhost](http://127.0.0.1:5173). Stop Vite with Ctrl+C. Stop the API in its original shell with Stop-Process -Id $server.Id.
+This standalone API is separate from the console. Stop it with Stop-Process -Id $server.Id. Use the Phase 6 launcher for the authenticated UI.
 
 ## Checks from the root
 
@@ -53,6 +58,7 @@ Push-Location backend
 Pop-Location
 npm.cmd --prefix frontend run lint
 npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend test
 ```
 
 ## Implemented intake and proposed architecture
@@ -61,7 +67,7 @@ npm.cmd --prefix frontend run build
 2. LangGraph workflows coordinate Gemini extraction with versioned prompts. Preserve unknown fields. Validate model output before it enters application logic.
 3. Deterministic services score Hot, Warm or Cold. Guardrails route sensitive or uncertain cases to review before outbound actions. This keeps scoring reproducible and auditable.
 4. Repositories isolate Supabase PostgreSQL storage. Record decisions and action state so retries can avoid duplicate messages and Google Calendar bookings.
-5. React, TypeScript and Tailwind CSS will provide the operator interface. Evaluate prompt versions on synthetic fixtures with Pandas and scikit-learn.
+5. React, TypeScript and Tailwind CSS provide the operator interface. Evaluate prompt versions on synthetic fixtures with Pandas and scikit-learn.
 
 Only install integration dependencies when their phase is approved. See [roadmap](ROADMAP.md), [engineering instructions](AGENTS.md) and [AI usage](AI_ASSISTANCE.md).
 
@@ -104,7 +110,7 @@ See [flow diagrams and state rules](docs/architecture/system.md), [decisions and
 
 ## Phase 3 configuration
 
-Python 3.13 was exercised with google-genai 3.10.0 and LangGraph 1.3.3. The default [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite) supports structured outputs. Override GEMINI_MODEL in the ignored root .env. PROMPT_VERSION defaults to v2. The masked local scripts/setup_gemini.py dialog installs GEMINI_API_KEY without echo. Restart the backend after changes. The optional mock is injected only in tests. Never put a key in React, shell arguments or a fixture.
+Python 3.13 was exercised with google-genai 3.10.0 and LangGraph 1.3.3. The default [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite) supports structured outputs. Override GEMINI_MODEL in the ignored root .env. PROMPT_VERSION defaults to v2. The masked local scripts/setup_gemini.py dialog installs GEMINI_API_KEY without echo. Restart the backend after changes. Recorded extraction fixtures are used in automated tests and the labelled demo replay. Never put a key in React, shell arguments or a fixture.
 
 Migration [003](database/migrations/003_qualification.sql) has already run on LeadPilot-AI. Do not repeat it. For new databases apply it after 001 and role setup, then apply 004_actions.sql before starting this version. See the [workflow](docs/architecture/qualification.md), [rubric](docs/product/scoring.md), [prompt pack](prompts/README.md) and [decisions](docs/architecture/decisions.md).
 

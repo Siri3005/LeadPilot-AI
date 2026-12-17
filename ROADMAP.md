@@ -12,7 +12,9 @@ The mandatory scope follows the supplied project objective. The sequence is prop
    - **Phase 4.5 (verified)** — real Google OAuth, availability, one Meet-enabled event, replay, hosted readback and cancellation verified on the dedicated test calendar. No attendees or invitations.
 5. **Evaluation** — [paired Gemini benchmark](evaluation/README.md), frozen synthetic annotations, isolation tests, field and decision metrics, rubric sensitivity and failure analysis.
 
-Remaining handoff work requires separate approval. Operator UI, mini PRD, demonstration and final reflection remain open.
+6. **Operator console (implemented)** — nine responsive pages plus lead details, protected operator actions, an isolated demonstration worker, Evaluation Lab and [walkthrough](docs/product/demo.md).
+
+Submission materials, mini PRD, video and reflection remain outside this phase and require separate approval.
 
 ## Optional bonuses
 

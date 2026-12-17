@@ -1,6 +1,6 @@
 # Intake architecture
 
-Solid paths run today. Dashed paths need later approval. The React starter is independent.
+Solid paths run today. Dashed paths need later approval. The [React console](console.md) connects through an authenticated loopback gateway.
 
 ```mermaid
 flowchart LR

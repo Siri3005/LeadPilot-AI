@@ -26,6 +26,8 @@ Paths under app refer to backend/app. Tests are in backend/tests. Status reflect
 | Code, setup, architecture, prompt pack, scoring rubric | Available locally | README.md, docs/architecture/, prompts/, docs/product/scoring.md | Local test suite and Git history | Public repository requires later approval |
 | Mini PRD, video, reflection and delivery | Deferred | docs/product/, docs/reports/ | No submission made | 1–2 page PRD with users, scope, metrics and risks. 3–5 minute Hot/Warm/Cold/adversarial demo. Half-page reflection and submission links |
 | Explain assumptions and disclose assistance | Ongoing | README.md, AI_ASSISTANCE.md | Per-phase log | Candidate walkthrough |
-| Optional bonus | Partial | English/Hinglish prompts and tests | Synthetic tests only | Real social APIs, traces, dashboard and feedback loop not claimed |
+| Operator UI and logs | Implemented locally | [Console](../architecture/console.md), frontend/src, backend/console.py | Playwright and test_console.py, [walkthrough](demo.md) | Production identity, large CRM pagination, real-provider UI verification |
+| Evaluation exploration | Implemented | frontend/src/Lab.tsx, archived Phase 5 results | Browser checks on comparison, cases and four terminal errors | Human adjudication |
+| Optional bonus | Partial | English/Hinglish prompts and operator dashboard | Synthetic browser checks | Real social APIs, traces and feedback loop not claimed |
 
-The assignment gives evaluation rigor and qualification quality 20 points each. Phase 5 exercises intake through action planning in memory. Downstream execution is separately regression tested. Production calibration, delivery performance and the optional dashboard remain unverified.
+The assignment gives evaluation rigor and qualification quality 20 points each. Phase 5 exercises intake through action planning in memory. Downstream execution is separately regression tested. Production calibration and external delivery performance remain unverified.
