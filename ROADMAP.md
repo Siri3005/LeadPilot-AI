@@ -21,3 +21,7 @@ Submission materials, mini PRD, video and reflection remain outside this phase a
 ## Optional bonuses
 
 After mandatory checks pass, consider an operator audit timeline, funnel analytics and multilingual synthetic evaluation. Keep a separate record of any provider behavior left unverified.
+
+## Phase 7 submission readiness
+
+[Review package](docs/submission.md) prepared locally. Public hosting, final recording, candidate review and submission remain pending.

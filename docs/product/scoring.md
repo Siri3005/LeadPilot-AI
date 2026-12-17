@@ -17,7 +17,7 @@ SERVICE_CATALOG is a comma-separated list of exact case-insensitive service name
 
 ## Evidence and overrides
 
-Confidence starts at 1.0. Subtract 0.07 per missing item, 0.04 per interpreted quote, 0.22 per ambiguity and 0.10 per invalid response. Clamp at zero and round to two decimals. Contradictions or safety risks zero it. This is a transparent heuristic, not a probability. Unsupported quotes or amounts fail validation. Identity conflicts bypass extraction. Low confidence below 0.55, ambiguities and conflicts override customer proposals with review. Opt-out takes priority. No outbound action is executed.
+Confidence starts at 1.0. Subtract 0.07 per missing item, 0.04 per interpreted quote, 0.22 per ambiguity and 0.10 per invalid response. Clamp at zero and round to two decimals. Contradictions or safety risks zero it. This is a transparent heuristic, not a probability. Unsupported quotes or amounts fail validation. Identity conflicts bypass extraction. Low confidence below 0.55, ambiguities and conflicts override customer proposals with review. Opt-out takes priority. The scorer never executes outbound actions. Eligible jobs are planned separately.
 
 A documented synthetic example with urgent timing, buying intent, decision authority, service, contact and stated INR budget earns 20 + 15 + 20 + 20 + 10 + 5 = 90. A website request with only intent and contact earns 45 provisional points, no grade and questions about budget and timing.
 
