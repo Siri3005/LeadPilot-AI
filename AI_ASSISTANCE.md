@@ -43,3 +43,9 @@ Final isolated suite passed 85 tests with two opt-in live tests skipped. Separat
 Codex resumed the approved Google Calendar test without repeating OAuth. The owner authorized the dedicated calendar, one 30-minute synthetic meeting, a Meet conference and cancellation. Read-only checks found no prior event or CRM attempt in that window. Codex added provider identity, attendee and video URL checks, a scoped booking verifier, a read-only audit and regression tests. No migration was applied.
 
 Google and hosted Supabase verified one booking, a provider-issued Meet URL, idempotent replay, cancellation and retained audit history. The qualification fixture was deterministic. Both customer communications were simulated. No invitations or call participation occurred. The isolated backend suite passed 91 tests with two optional live Gemini tests skipped. The hosted test did not induce a network failure or exercise real rescheduling. Phase 5 was not started.
+
+## Phase 5 · paired Gemini evaluation
+
+Codex reviewed the assignment, authored synthetic transcripts and rubric-based labels, implemented the isolated runner and analysis, ran Gemini and generated the reports and figures. Labels were AI-assisted without independent human adjudication. After the original freeze, a schema test caught the misplaced consultation Boolean before W09 ran. Both label versions and score sets are retained. No prompts, production thresholds or hosted records changed.
+
+The separate smoke used seven calls. The 60 paired cases used 136 attempts, including a recovered rate limit. Four V2 evidence failures exhausted retries and remain in the metrics. See [assessment](evaluation/reports/paired-01/assessment.md). All 15 evaluation tests and 91 backend tests passed, with two opt-in backend tests skipped. This run did not execute delivery or booking, deploy, push or start dashboard work.

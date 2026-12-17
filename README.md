@@ -4,6 +4,12 @@ Prewise 48-hour AI Engineer evaluation. The goal is to turn Instagram and websit
 
 **Phase 4** adds durable actions, consent, simulated Instagram and website delivery, operator handover and calendar booking. Phase 4.5 verified one real Google Calendar consultation with a provider-issued Meet link on a dedicated calendar. The approved event was cancelled and the CRM history retained. The React starter is unchanged.
 
+## Phase 5 evaluation
+
+The [live comparison](evaluation/reports/paired-01/report.md) covers 60 synthetic conversations per prompt on Gemini 3.1 Flash-Lite. V2 reached 85% commercial accuracy and 88.3% route accuracy. V1 reached 77.5% and 80%. V1 had higher Hot recall (14/15 versus 13/15), while V2 routed more Hot leads to consultation (13/15 versus 12/15). Four V2 extractions exhausted validation and went to review. See the [decision and limitations](evaluation/reports/paired-01/assessment.md), [failure analysis](evaluation/reports/paired-01/failures.md) and [reproduction guide](evaluation/README.md).
+
+![Commercial comparison](evaluation/figures/paired-01/classification.svg)
+
 ## Phase 2.5 hosted setup
 
 Hosted verification passed on LeadPilot-AI using the restricted application login and TLS hostname verification. The current local .env targets hosted storage. Do not repeat provisioning. Follow the [Supabase runbook](docs/architecture/database.md#supabase-setup). Never use an administrator connection in the application. With the restricted root .env configured, start from backend using `..\.venv\Scripts\python.exe -m uvicorn app.main:app --no-access-log`. The local walkthrough below writes synthetic data and is for memory mode only.

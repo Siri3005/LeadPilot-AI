@@ -12,3 +12,7 @@ Use synthetic conversations only. Never include secrets in a prompt or fixture.
 ## Follow-up v1
 
 [Follow-up selection](follow_up/v1.txt) uses the Choice schema in backend/app/services/communication.py. The model can choose only a greeting and a question code. Deterministic rendering uses an approved service phrase, a step-specific opening and the approved question. Free text from the customer or model cannot become a commercial promise. The narrow vocabulary trades breadth for auditability.
+
+## Phase 5 comparison
+
+[Paired evaluation](../evaluation/reports/paired-01/report.md) uses the same Gemini model, response schema, literal evidence validator, repair suffix, deterministic scorer and routing graph for both versions. Prompt hashes are in the [run manifest](../evaluation/results/paired-01/manifest.json). Each transcript starts in a fresh repository to avoid cached results. Neither version saw benchmark labels. The additional V2 instructions consume more prompt tokens. No production prompt or default changed during evaluation. Use new development examples for any subsequent variant and reserve a fresh test split.

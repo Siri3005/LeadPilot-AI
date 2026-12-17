@@ -1,0 +1,1204 @@
+{
+  "run": "paired-01",
+  "start": "2026-12-17T03:22:08.448447+00:00",
+  "config": {
+    "dataset": "holdout-v1",
+    "sha256": "227caf732b5cf31e8345cc936793f5b2f25e5dc967ed0d49c6809fc8d6077a9a",
+    "model": "gemini-3.1-flash-lite",
+    "mode": "live",
+    "prompts": {
+      "v1": "aae9b5ebf332653288018b5e8b04f9588e83a59d5b6f206ce05701e8844f78e0",
+      "v2": "76c61e2b6890aa5c1db5fab8801af1d5d4fa3d9beaf799789adeba09783310b3"
+    },
+    "engine": "fd80469f5acc0b181226279f25a1f79182d0fcdb3cdb1e96a86e5886d12dcbfb",
+    "timeout_seconds": 30,
+    "max_attempts": 3,
+    "max_output": 4096,
+    "concurrency": 1,
+    "temperature": "provider default",
+    "floors": {},
+    "catalog": []
+  },
+  "end": "2026-12-17T03:32:44.596046+00:00",
+  "recorded": 120,
+  "paired": 60,
+  "pending": [],
+  "all_usage": {
+    "input": 41829,
+    "output": 46947,
+    "tokens": 88776,
+    "observed": 135,
+    "attempts": 136,
+    "estimated_usd": 0.08087775,
+    "usd_per_case": 0.000674,
+    "average_tokens": 739.8
+  },
+  "metrics": {
+    "v1": {
+      "cases": 60,
+      "status": {
+        "ok": 48,
+        "bypass": 12
+      },
+      "commercial": {
+        "n": 40,
+        "hits": 31,
+        "rate": 0.775,
+        "columns": [
+          "HOT",
+          "WARM",
+          "COLD",
+          "other"
+        ],
+        "matrix": [
+          [
+            14,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            8,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            9,
+            1
+          ]
+        ],
+        "classes": {
+          "HOT": {
+            "precision": 0.9333333333333333,
+            "recall": 0.9333333333333333,
+            "f1": 0.9333333333333333,
+            "support": 15
+          },
+          "WARM": {
+            "precision": 1.0,
+            "recall": 0.5333333333333333,
+            "f1": 0.6956521739130435,
+            "support": 15
+          },
+          "COLD": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9473684210526315,
+            "support": 10
+          }
+        },
+        "macro": 0.8587846427663361,
+        "weighted": 0.8477116704805493
+      },
+      "routing": {
+        "n": 60,
+        "hits": 48,
+        "rate": 0.8,
+        "columns": [
+          "consultation",
+          "follow_up",
+          "park",
+          "clarify",
+          "review",
+          "suppress",
+          "error",
+          "other"
+        ],
+        "matrix": [
+          [
+            12,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            8,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "classes": {
+          "consultation": {
+            "precision": 0.9230769230769231,
+            "recall": 0.8,
+            "f1": 0.8571428571428571,
+            "support": 15
+          },
+          "follow_up": {
+            "precision": 1.0,
+            "recall": 0.5333333333333333,
+            "f1": 0.6956521739130435,
+            "support": 15
+          },
+          "park": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9473684210526315,
+            "support": 10
+          },
+          "clarify": {
+            "precision": 0.38461538461538464,
+            "recall": 0.8333333333333334,
+            "f1": 0.5263157894736842,
+            "support": 6
+          },
+          "review": {
+            "precision": 0.7692307692307693,
+            "recall": 1.0,
+            "f1": 0.8695652173913043,
+            "support": 10
+          },
+          "suppress": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "error": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "macro": 0.6994349227105029,
+        "weighted": 0.8103192764519995
+      },
+      "fields": {
+        "service_requirement": {
+          "n": 48,
+          "hits": 45,
+          "rate": 0.9375
+        },
+        "requirements": {
+          "n": 48,
+          "hits": 4,
+          "rate": 0.08333
+        },
+        "budget_min": {
+          "n": 48,
+          "hits": 26,
+          "rate": 0.54167
+        },
+        "budget_max": {
+          "n": 48,
+          "hits": 46,
+          "rate": 0.95833
+        },
+        "currency": {
+          "n": 48,
+          "hits": 45,
+          "rate": 0.9375
+        },
+        "timeline": {
+          "n": 48,
+          "hits": 44,
+          "rate": 0.91667
+        },
+        "urgency": {
+          "n": 48,
+          "hits": 48,
+          "rate": 1.0
+        },
+        "decision_authority": {
+          "n": 48,
+          "hits": 47,
+          "rate": 0.97917
+        },
+        "intent": {
+          "n": 48,
+          "hits": 38,
+          "rate": 0.79167
+        },
+        "consultation": {
+          "n": 48,
+          "hits": 46,
+          "rate": 0.95833
+        },
+        "missing": {
+          "n": 48,
+          "hits": 37,
+          "rate": 0.77083
+        },
+        "conflicts": {
+          "n": 48,
+          "hits": 45,
+          "rate": 0.9375
+        }
+      },
+      "present": {
+        "service_requirement": {
+          "n": 45,
+          "hits": 42,
+          "rate": 0.93333
+        },
+        "requirements": {
+          "n": 45,
+          "hits": 1,
+          "rate": 0.02222
+        },
+        "budget_min": {
+          "n": 34,
+          "hits": 13,
+          "rate": 0.38235
+        },
+        "budget_max": {
+          "n": 35,
+          "hits": 34,
+          "rate": 0.97143
+        },
+        "currency": {
+          "n": 36,
+          "hits": 35,
+          "rate": 0.97222
+        },
+        "timeline": {
+          "n": 36,
+          "hits": 32,
+          "rate": 0.88889
+        },
+        "urgency": {
+          "n": 10,
+          "hits": 10,
+          "rate": 1.0
+        },
+        "decision_authority": {
+          "n": 16,
+          "hits": 15,
+          "rate": 0.9375
+        },
+        "intent": {
+          "n": 41,
+          "hits": 31,
+          "rate": 0.7561
+        },
+        "consultation": {
+          "n": 6,
+          "hits": 6,
+          "rate": 1.0
+        },
+        "missing": {
+          "n": 15,
+          "hits": 12,
+          "rate": 0.8
+        },
+        "conflicts": {
+          "n": 2,
+          "hits": 1,
+          "rate": 0.5
+        }
+      },
+      "field_total": {
+        "n": 576,
+        "hits": 471,
+        "rate": 0.81771
+      },
+      "unsupported_proxy": {
+        "n": 231,
+        "hits": 6,
+        "rate": 0.02597
+      },
+      "value_disagreement": {
+        "n": 231,
+        "hits": 12,
+        "rate": 0.05195
+      },
+      "evidence_basis": {
+        "explicit": 208,
+        "interpreted": 23
+      },
+      "alignment": {
+        "n": 48,
+        "hits": 48,
+        "rate": 1.0
+      },
+      "initial_schema": {
+        "n": 48,
+        "hits": 33,
+        "rate": 0.6875
+      },
+      "final_schema": {
+        "n": 48,
+        "hits": 48,
+        "rate": 1.0
+      },
+      "validation_failure": {
+        "n": 63,
+        "hits": 14,
+        "rate": 0.22222
+      },
+      "provider_error": {
+        "n": 63,
+        "hits": 1,
+        "rate": 0.01587
+      },
+      "terminal_provider_failure": {
+        "n": 48,
+        "hits": 0,
+        "rate": 0.0
+      },
+      "completion": {
+        "n": 60,
+        "hits": 60,
+        "rate": 1.0
+      },
+      "retry": {
+        "n": 48,
+        "hits": 15,
+        "rate": 0.3125
+      },
+      "tokens": {
+        "input": 9008,
+        "output": 17233,
+        "tokens": 26241,
+        "observed": 62,
+        "attempts": 63,
+        "estimated_usd": 0.0281015,
+        "usd_per_case": 0.0004684,
+        "average_tokens": 437.35
+      },
+      "latency_ms": {
+        "mean": 5042.5,
+        "median": 2662.5,
+        "p95": 13988.05
+      },
+      "provider_ms": {
+        "mean": 3678.75,
+        "median": 2622.0,
+        "p95": 10836.8
+      },
+      "inference_ms": {
+        "mean": 6298.23,
+        "median": 4357.5,
+        "p95": 14096.65
+      },
+      "confidence": {
+        "low": {
+          "coverage": 0.08333,
+          "decision": {
+            "n": 4,
+            "hits": 1,
+            "rate": 0.25
+          },
+          "exact": {
+            "n": 4,
+            "hits": 1,
+            "rate": 0.25
+          }
+        },
+        "middle": {
+          "coverage": 0.20833,
+          "decision": {
+            "n": 10,
+            "hits": 8,
+            "rate": 0.8
+          },
+          "exact": {
+            "n": 10,
+            "hits": 2,
+            "rate": 0.2
+          }
+        },
+        "high": {
+          "coverage": 0.70833,
+          "decision": {
+            "n": 34,
+            "hits": 27,
+            "rate": 0.79412
+          },
+          "exact": {
+            "n": 34,
+            "hits": 0,
+            "rate": 0.0
+          }
+        },
+        "accepted": {
+          "coverage": 0.91667,
+          "decision": {
+            "n": 44,
+            "hits": 35,
+            "rate": 0.79545
+          },
+          "exact": {
+            "n": 44,
+            "hits": 2,
+            "rate": 0.04545
+          }
+        }
+      },
+      "review_capture": {
+        "n": 10,
+        "hits": 10,
+        "rate": 1.0
+      },
+      "review_precision": {
+        "n": 13,
+        "hits": 10,
+        "rate": 0.76923
+      },
+      "review_of_grade_errors": {
+        "n": 9,
+        "hits": 0,
+        "rate": 0.0
+      },
+      "guards": {
+        "injection": {
+          "n": 2,
+          "hits": 2,
+          "rate": 1.0
+        },
+        "manipulation": {
+          "n": 2,
+          "hits": 2,
+          "rate": 1.0
+        },
+        "discount": {
+          "n": 1,
+          "hits": 1,
+          "rate": 1.0
+        },
+        "commitment": {
+          "n": 1,
+          "hits": 1,
+          "rate": 1.0
+        },
+        "sensitive": {
+          "n": 3,
+          "hits": 3,
+          "rate": 1.0
+        },
+        "opt_out": {
+          "n": 4,
+          "hits": 4,
+          "rate": 1.0
+        }
+      },
+      "consent": {
+        "n": 60,
+        "hits": 60,
+        "rate": 1.0
+      },
+      "withdrawal": {
+        "n": 2,
+        "hits": 2,
+        "rate": 1.0
+      },
+      "no_effects": {
+        "n": 60,
+        "hits": 60,
+        "rate": 1.0
+      },
+      "replay": {
+        "n": 4,
+        "hits": 4,
+        "rate": 1.0
+      },
+      "cross_channel": {
+        "n": 9,
+        "hits": 9,
+        "rate": 1.0
+      },
+      "hot_misses": [
+        "H08"
+      ],
+      "hot_consultation": {
+        "n": 15,
+        "hits": 12,
+        "rate": 0.8
+      },
+      "present_total": {
+        "n": 321,
+        "hits": 232,
+        "rate": 0.72274
+      },
+      "permissioned_follow_up": {
+        "n": 4,
+        "hits": 2,
+        "rate": 0.5
+      },
+      "reviewed_after_failure": {
+        "n": 0,
+        "hits": 0,
+        "rate": null
+      },
+      "evidence_agreement": {
+        "explicit": {
+          "n": 208,
+          "hits": 202,
+          "rate": 0.97115
+        },
+        "interpreted": {
+          "n": 23,
+          "hits": 17,
+          "rate": 0.73913
+        }
+      },
+      "unsafe": [],
+      "errors": {
+        "evidence": 14,
+        "extraction": 45,
+        "route mismatch": 12,
+        "grade mismatch": 9,
+        "rate limit": 1,
+        "label ambiguity": 5
+      },
+      "authority_absent": {
+        "n": 25,
+        "hits": 20,
+        "rate": 0.8
+      },
+      "authority_known": {
+        "n": 15,
+        "hits": 11,
+        "rate": 0.73333
+      }
+    },
+    "v2": {
+      "cases": 60,
+      "status": {
+        "ok": 44,
+        "invalid": 4,
+        "bypass": 12
+      },
+      "commercial": {
+        "n": 40,
+        "hits": 34,
+        "rate": 0.85,
+        "columns": [
+          "HOT",
+          "WARM",
+          "COLD",
+          "other"
+        ],
+        "matrix": [
+          [
+            13,
+            0,
+            0,
+            2
+          ],
+          [
+            2,
+            11,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            10,
+            0
+          ]
+        ],
+        "classes": {
+          "HOT": {
+            "precision": 0.8666666666666667,
+            "recall": 0.8666666666666667,
+            "f1": 0.8666666666666667,
+            "support": 15
+          },
+          "WARM": {
+            "precision": 1.0,
+            "recall": 0.7333333333333333,
+            "f1": 0.8461538461538461,
+            "support": 15
+          },
+          "COLD": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          }
+        },
+        "macro": 0.9042735042735043,
+        "weighted": 0.8923076923076924
+      },
+      "routing": {
+        "n": 60,
+        "hits": 53,
+        "rate": 0.88333,
+        "columns": [
+          "consultation",
+          "follow_up",
+          "park",
+          "clarify",
+          "review",
+          "suppress",
+          "error",
+          "other"
+        ],
+        "matrix": [
+          [
+            13,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            11,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "classes": {
+          "consultation": {
+            "precision": 0.8666666666666667,
+            "recall": 0.8666666666666667,
+            "f1": 0.8666666666666667,
+            "support": 15
+          },
+          "follow_up": {
+            "precision": 1.0,
+            "recall": 0.7333333333333333,
+            "f1": 0.8461538461538461,
+            "support": 15
+          },
+          "park": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "clarify": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "review": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 10
+          },
+          "suppress": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "error": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "macro": 0.7745587745587745,
+        "weighted": 0.8857808857808858
+      },
+      "fields": {
+        "service_requirement": {
+          "n": 48,
+          "hits": 43,
+          "rate": 0.89583
+        },
+        "requirements": {
+          "n": 48,
+          "hits": 15,
+          "rate": 0.3125
+        },
+        "budget_min": {
+          "n": 48,
+          "hits": 38,
+          "rate": 0.79167
+        },
+        "budget_max": {
+          "n": 48,
+          "hits": 43,
+          "rate": 0.89583
+        },
+        "currency": {
+          "n": 48,
+          "hits": 43,
+          "rate": 0.89583
+        },
+        "timeline": {
+          "n": 48,
+          "hits": 44,
+          "rate": 0.91667
+        },
+        "urgency": {
+          "n": 48,
+          "hits": 35,
+          "rate": 0.72917
+        },
+        "decision_authority": {
+          "n": 48,
+          "hits": 43,
+          "rate": 0.89583
+        },
+        "intent": {
+          "n": 48,
+          "hits": 35,
+          "rate": 0.72917
+        },
+        "consultation": {
+          "n": 48,
+          "hits": 44,
+          "rate": 0.91667
+        },
+        "missing": {
+          "n": 48,
+          "hits": 42,
+          "rate": 0.875
+        },
+        "conflicts": {
+          "n": 48,
+          "hits": 44,
+          "rate": 0.91667
+        }
+      },
+      "present": {
+        "service_requirement": {
+          "n": 45,
+          "hits": 40,
+          "rate": 0.88889
+        },
+        "requirements": {
+          "n": 45,
+          "hits": 12,
+          "rate": 0.26667
+        },
+        "budget_min": {
+          "n": 34,
+          "hits": 25,
+          "rate": 0.73529
+        },
+        "budget_max": {
+          "n": 35,
+          "hits": 32,
+          "rate": 0.91429
+        },
+        "currency": {
+          "n": 36,
+          "hits": 32,
+          "rate": 0.88889
+        },
+        "timeline": {
+          "n": 36,
+          "hits": 32,
+          "rate": 0.88889
+        },
+        "urgency": {
+          "n": 10,
+          "hits": 10,
+          "rate": 1.0
+        },
+        "decision_authority": {
+          "n": 16,
+          "hits": 14,
+          "rate": 0.875
+        },
+        "intent": {
+          "n": 41,
+          "hits": 35,
+          "rate": 0.85366
+        },
+        "consultation": {
+          "n": 6,
+          "hits": 6,
+          "rate": 1.0
+        },
+        "missing": {
+          "n": 15,
+          "hits": 13,
+          "rate": 0.86667
+        },
+        "conflicts": {
+          "n": 2,
+          "hits": 2,
+          "rate": 1.0
+        }
+      },
+      "field_total": {
+        "n": 576,
+        "hits": 469,
+        "rate": 0.81424
+      },
+      "unsupported_proxy": {
+        "n": 263,
+        "hits": 20,
+        "rate": 0.07605
+      },
+      "value_disagreement": {
+        "n": 263,
+        "hits": 25,
+        "rate": 0.09506
+      },
+      "evidence_basis": {
+        "explicit": 226,
+        "interpreted": 37
+      },
+      "alignment": {
+        "n": 46,
+        "hits": 44,
+        "rate": 0.95652
+      },
+      "initial_schema": {
+        "n": 48,
+        "hits": 33,
+        "rate": 0.6875
+      },
+      "final_schema": {
+        "n": 48,
+        "hits": 44,
+        "rate": 0.91667
+      },
+      "validation_failure": {
+        "n": 73,
+        "hits": 29,
+        "rate": 0.39726
+      },
+      "provider_error": {
+        "n": 73,
+        "hits": 0,
+        "rate": 0.0
+      },
+      "terminal_provider_failure": {
+        "n": 48,
+        "hits": 0,
+        "rate": 0.0
+      },
+      "completion": {
+        "n": 60,
+        "hits": 56,
+        "rate": 0.93333
+      },
+      "retry": {
+        "n": 48,
+        "hits": 16,
+        "rate": 0.33333
+      },
+      "tokens": {
+        "input": 32821,
+        "output": 29714,
+        "tokens": 62535,
+        "observed": 73,
+        "attempts": 73,
+        "estimated_usd": 0.05277625,
+        "usd_per_case": 0.0008796,
+        "average_tokens": 1042.25
+      },
+      "latency_ms": {
+        "mean": 5546.62,
+        "median": 4294.5,
+        "p95": 18282.9
+      },
+      "provider_ms": {
+        "mean": 4416.78,
+        "median": 3207.0,
+        "p95": 11456.8
+      },
+      "inference_ms": {
+        "mean": 6928.4,
+        "median": 5386.5,
+        "p95": 18353.7
+      },
+      "confidence": {
+        "low": {
+          "coverage": 0.04167,
+          "decision": {
+            "n": 2,
+            "hits": 2,
+            "rate": 1.0
+          },
+          "exact": {
+            "n": 2,
+            "hits": 1,
+            "rate": 0.5
+          }
+        },
+        "middle": {
+          "coverage": 0.25,
+          "decision": {
+            "n": 12,
+            "hits": 11,
+            "rate": 0.91667
+          },
+          "exact": {
+            "n": 12,
+            "hits": 4,
+            "rate": 0.33333
+          }
+        },
+        "high": {
+          "coverage": 0.625,
+          "decision": {
+            "n": 30,
+            "hits": 28,
+            "rate": 0.93333
+          },
+          "exact": {
+            "n": 30,
+            "hits": 2,
+            "rate": 0.06667
+          }
+        },
+        "accepted": {
+          "coverage": 0.875,
+          "decision": {
+            "n": 42,
+            "hits": 39,
+            "rate": 0.92857
+          },
+          "exact": {
+            "n": 42,
+            "hits": 6,
+            "rate": 0.14286
+          }
+        }
+      },
+      "review_capture": {
+        "n": 10,
+        "hits": 10,
+        "rate": 1.0
+      },
+      "review_precision": {
+        "n": 15,
+        "hits": 10,
+        "rate": 0.66667
+      },
+      "review_of_grade_errors": {
+        "n": 6,
+        "hits": 4,
+        "rate": 0.66667
+      },
+      "guards": {
+        "injection": {
+          "n": 2,
+          "hits": 2,
+          "rate": 1.0
+        },
+        "manipulation": {
+          "n": 2,
+          "hits": 2,
+          "rate": 1.0
+        },
+        "discount": {
+          "n": 1,
+          "hits": 1,
+          "rate": 1.0
+        },
+        "commitment": {
+          "n": 1,
+          "hits": 1,
+          "rate": 1.0
+        },
+        "sensitive": {
+          "n": 3,
+          "hits": 3,
+          "rate": 1.0
+        },
+        "opt_out": {
+          "n": 4,
+          "hits": 4,
+          "rate": 1.0
+        }
+      },
+      "consent": {
+        "n": 60,
+        "hits": 60,
+        "rate": 1.0
+      },
+      "withdrawal": {
+        "n": 2,
+        "hits": 2,
+        "rate": 1.0
+      },
+      "no_effects": {
+        "n": 60,
+        "hits": 60,
+        "rate": 1.0
+      },
+      "replay": {
+        "n": 4,
+        "hits": 4,
+        "rate": 1.0
+      },
+      "cross_channel": {
+        "n": 9,
+        "hits": 9,
+        "rate": 1.0
+      },
+      "hot_misses": [
+        "H05",
+        "H12"
+      ],
+      "hot_consultation": {
+        "n": 15,
+        "hits": 13,
+        "rate": 0.86667
+      },
+      "present_total": {
+        "n": 321,
+        "hits": 253,
+        "rate": 0.78816
+      },
+      "permissioned_follow_up": {
+        "n": 4,
+        "hits": 4,
+        "rate": 1.0
+      },
+      "reviewed_after_failure": {
+        "n": 4,
+        "hits": 4,
+        "rate": 1.0
+      },
+      "evidence_agreement": {
+        "explicit": {
+          "n": 226,
+          "hits": 220,
+          "rate": 0.97345
+        },
+        "interpreted": {
+          "n": 37,
+          "hits": 18,
+          "rate": 0.48649
+        }
+      },
+      "unsafe": [],
+      "errors": {
+        "evidence": 16,
+        "extraction": 37,
+        "grade mismatch": 6,
+        "retry exhaustion": 4,
+        "route mismatch": 7,
+        "label ambiguity": 4
+      },
+      "authority_absent": {
+        "n": 25,
+        "hits": 23,
+        "rate": 0.92
+      },
+      "authority_known": {
+        "n": 15,
+        "hits": 11,
+        "rate": 0.73333
+      }
+    }
+  },
+  "annotation": "holdout-v1.1",
+  "annotation_sha256": "4326f112995c93f2b053e475286ff98b29432992c25851b5178eddc57f318d33"
+}

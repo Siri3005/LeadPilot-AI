@@ -7,7 +7,7 @@ Paths under app refer to backend/app. Tests are in backend/tests. Status reflect
 | Requirement | Status | Implementation | Verification evidence | Remaining work |
 |---|---|---|---|---|
 | Two normalized channels | Implemented, simulated | app/schemas/intake.py, app/api/routes.py | test_ingestion.py | Real Meta optional |
-| Validated AI extraction with repair | Implemented | app/agents/extraction.py, app/workflows/qualification.py | test_live_gemini.py and test_qualification.py | Evaluate representative cases |
+| Validated AI extraction with repair | Implemented | app/agents/extraction.py, app/workflows/qualification.py | test_live_gemini.py and test_qualification.py | See Phase 5 evidence and validation metrics |
 | CRM fields, source, owner, timestamps, history | Implemented, owner optional | database/migrations/001_intake.sql, 003_qualification.sql, 004_actions.sql | test_postgres.py, scripts/verify_actions.py | Production operator directory |
 | Enforced lead transitions | Implemented | app/services/status.py, handover.py | test_ingestion.py, test_actions.py | More multi-user workflows |
 | Grade, reasons and confidence | Partial | app/services/scoring.py, docs/product/scoring.md | test_qualification.py | Blocked leads can remain ungraded. No-reply grade is provisional in audit. Validate thresholds |
@@ -21,11 +21,11 @@ Paths under app refer to backend/app. Tests are in backend/tests. Status reflect
 | Injection, safe facts and copy | Implemented safeguards | app/guardrails/intake.py, communication.py | hostile writer and qualification tests | Detection can miss novel phrasing |
 | Sensitive complaints, threats, abuse, human requests | Implemented pattern and review path | app/services/intake.py, handover.py | test_sensitive_authorization, hosted handover | Expand language coverage |
 | Synthetic data, secrets, privacy | Implemented development controls | app/core/config.py, .gitignore | Git exclusion checks, redaction tests | Full deployment security review |
-| Labelled evaluation set and reproducible harness | Deferred per Phase 4 request | evaluation/ | No evaluation claim | ≥30 synthetic examples. Minimum counts 5 Hot, 5 Warm, 5 Cold, 5 ambiguous, 3 duplicate, 4 adversarial, 3 noisy |
-| Metrics, comparison and failure analysis | Deferred | evaluation/ | None yet | JSON and report, accuracy, confusion matrix, per-class precision/recall with Hot recall priority, extraction, routing, duplicate accuracy, cost and latency, same-set v1/v2 comparison and error analysis |
+| Labelled evaluation set and reproducible harness | Verified locally | [Dataset](../../evaluation/datasets/ANNOTATION.md) | 60 held out, 3 development. 15 Hot, 15 Warm, 10 Cold, 8 incomplete, 8 safety, 4 opt-outs. Four replay and three typo tags | ≥30 synthetic examples. Minimum counts 5 Hot, 5 Warm, 5 Cold, 5 ambiguous, 3 duplicate, 4 adversarial, 3 noisy |
+| Metrics, comparison and failure analysis | Measured | [Paired report](../../evaluation/reports/paired-01/report.md) | [Case failures](../../evaluation/reports/paired-01/failures.md) and [metrics](../../evaluation/results/paired-01/metrics.json) | JSON and report, accuracy, confusion matrix, per-class precision/recall with Hot recall priority, extraction, routing, duplicate accuracy, cost and latency, same-set v1/v2 comparison and error analysis |
 | Code, setup, architecture, prompt pack, scoring rubric | Available locally | README.md, docs/architecture/, prompts/, docs/product/scoring.md | Local test suite and Git history | Public repository requires later approval |
 | Mini PRD, video, reflection and delivery | Deferred | docs/product/, docs/reports/ | No submission made | 1–2 page PRD with users, scope, metrics and risks. 3–5 minute Hot/Warm/Cold/adversarial demo. Half-page reflection and submission links |
 | Explain assumptions and disclose assistance | Ongoing | README.md, AI_ASSISTANCE.md | Per-phase log | Candidate walkthrough |
 | Optional bonus | Partial | English/Hinglish prompts and tests | Synthetic tests only | Real social APIs, traces, dashboard and feedback loop not claimed |
 
-The assignment gives evaluation rigor and qualification quality 20 points each. The next phase should prioritize the harness over optional dashboard work.
+The assignment gives evaluation rigor and qualification quality 20 points each. Phase 5 exercises intake through action planning in memory. Downstream execution is separately regression tested. Production calibration, delivery performance and the optional dashboard remain unverified.

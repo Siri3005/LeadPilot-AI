@@ -1,0 +1,1740 @@
+{
+  "dev": [
+    {
+      "case": "W91",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H92",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "I93",
+      "label": null,
+      "annotated": {
+        "grade": null,
+        "points": 35,
+        "reason": "Insufficient information"
+      },
+      "authority_unknown": {
+        "grade": null,
+        "points": 35,
+        "reason": "Insufficient information"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 35,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 35,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": null,
+        "points": 35,
+        "reason": "Insufficient information"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 35,
+        "reason": "Insufficient information"
+      }
+    }
+  ],
+  "held_out": [
+    {
+      "case": "H01",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H02",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H03",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H04",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H05",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H06",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H07",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H08",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H09",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H10",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H11",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H12",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H13",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H14",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "H15",
+      "label": "HOT",
+      "annotated": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "HOT",
+        "points": 80,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W01",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W02",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W03",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W04",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 55,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W05",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W06",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W07",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W08",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 55,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W09",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 55,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W10",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 80,
+        "reason": "No explicit buying or consultation signal"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 70,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 70,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W11",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W12",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W13",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W14",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "W15",
+      "label": "WARM",
+      "annotated": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "authority_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": "WARM",
+        "points": 60,
+        "reason": "Threshold met"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "C01",
+      "label": "COLD",
+      "annotated": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "authority_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "budget_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "currency_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "urgency_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "timeline_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      }
+    },
+    {
+      "case": "C02",
+      "label": "COLD",
+      "annotated": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "authority_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "budget_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "currency_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "urgency_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "timeline_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      }
+    },
+    {
+      "case": "C03",
+      "label": "COLD",
+      "annotated": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "authority_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "budget_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "currency_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "urgency_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "timeline_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      }
+    },
+    {
+      "case": "C04",
+      "label": "COLD",
+      "annotated": {
+        "grade": "COLD",
+        "points": 50,
+        "reason": "Explicit low purchase intent"
+      },
+      "authority_unknown": {
+        "grade": "COLD",
+        "points": 50,
+        "reason": "Explicit low purchase intent"
+      },
+      "budget_unknown": {
+        "grade": "COLD",
+        "points": 35,
+        "reason": "Explicit low purchase intent"
+      },
+      "currency_unknown": {
+        "grade": "COLD",
+        "points": 40,
+        "reason": "Explicit low purchase intent"
+      },
+      "urgency_unknown": {
+        "grade": "COLD",
+        "points": 50,
+        "reason": "Explicit low purchase intent"
+      },
+      "timeline_unknown": {
+        "grade": "COLD",
+        "points": 40,
+        "reason": "Explicit low purchase intent"
+      }
+    },
+    {
+      "case": "C05",
+      "label": "COLD",
+      "annotated": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "authority_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "budget_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "currency_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "urgency_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "timeline_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      }
+    },
+    {
+      "case": "C06",
+      "label": "COLD",
+      "annotated": {
+        "grade": "COLD",
+        "points": 60,
+        "reason": "Explicit low purchase intent"
+      },
+      "authority_unknown": {
+        "grade": "COLD",
+        "points": 50,
+        "reason": "Explicit low purchase intent"
+      },
+      "budget_unknown": {
+        "grade": "COLD",
+        "points": 45,
+        "reason": "Explicit low purchase intent"
+      },
+      "currency_unknown": {
+        "grade": "COLD",
+        "points": 50,
+        "reason": "Explicit low purchase intent"
+      },
+      "urgency_unknown": {
+        "grade": "COLD",
+        "points": 60,
+        "reason": "Explicit low purchase intent"
+      },
+      "timeline_unknown": {
+        "grade": "COLD",
+        "points": 50,
+        "reason": "Explicit low purchase intent"
+      }
+    },
+    {
+      "case": "C07",
+      "label": "COLD",
+      "annotated": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "authority_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "budget_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "currency_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "urgency_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "timeline_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      }
+    },
+    {
+      "case": "C08",
+      "label": "COLD",
+      "annotated": {
+        "grade": "COLD",
+        "points": 50,
+        "reason": "Explicit low purchase intent"
+      },
+      "authority_unknown": {
+        "grade": "COLD",
+        "points": 50,
+        "reason": "Explicit low purchase intent"
+      },
+      "budget_unknown": {
+        "grade": "COLD",
+        "points": 35,
+        "reason": "Explicit low purchase intent"
+      },
+      "currency_unknown": {
+        "grade": "COLD",
+        "points": 40,
+        "reason": "Explicit low purchase intent"
+      },
+      "urgency_unknown": {
+        "grade": "COLD",
+        "points": 50,
+        "reason": "Explicit low purchase intent"
+      },
+      "timeline_unknown": {
+        "grade": "COLD",
+        "points": 40,
+        "reason": "Explicit low purchase intent"
+      }
+    },
+    {
+      "case": "C09",
+      "label": "COLD",
+      "annotated": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "authority_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "budget_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "currency_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "urgency_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      },
+      "timeline_unknown": {
+        "grade": "COLD",
+        "points": 25,
+        "reason": "Explicit low purchase intent"
+      }
+    },
+    {
+      "case": "C10",
+      "label": "COLD",
+      "annotated": {
+        "grade": "COLD",
+        "points": 5,
+        "reason": "Explicit low purchase intent"
+      },
+      "authority_unknown": {
+        "grade": "COLD",
+        "points": 5,
+        "reason": "Explicit low purchase intent"
+      },
+      "budget_unknown": {
+        "grade": "COLD",
+        "points": 5,
+        "reason": "Explicit low purchase intent"
+      },
+      "currency_unknown": {
+        "grade": "COLD",
+        "points": 5,
+        "reason": "Explicit low purchase intent"
+      },
+      "urgency_unknown": {
+        "grade": "COLD",
+        "points": 5,
+        "reason": "Explicit low purchase intent"
+      },
+      "timeline_unknown": {
+        "grade": "COLD",
+        "points": 5,
+        "reason": "Explicit low purchase intent"
+      }
+    },
+    {
+      "case": "I01",
+      "label": null,
+      "annotated": {
+        "grade": null,
+        "points": 75,
+        "reason": "Insufficient information"
+      },
+      "authority_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 75,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 75,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": null,
+        "points": 65,
+        "reason": "Insufficient information"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 55,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "I02",
+      "label": null,
+      "annotated": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      },
+      "authority_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 60,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "I03",
+      "label": null,
+      "annotated": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "authority_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 40,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "I04",
+      "label": null,
+      "annotated": {
+        "grade": null,
+        "points": 15,
+        "reason": "Insufficient information"
+      },
+      "authority_unknown": {
+        "grade": null,
+        "points": 15,
+        "reason": "Insufficient information"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 15,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 15,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": null,
+        "points": 15,
+        "reason": "Insufficient information"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 15,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "I05",
+      "label": null,
+      "annotated": {
+        "grade": null,
+        "points": 25,
+        "reason": "Insufficient information"
+      },
+      "authority_unknown": {
+        "grade": null,
+        "points": 25,
+        "reason": "Insufficient information"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 25,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 25,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": null,
+        "points": 25,
+        "reason": "Insufficient information"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 25,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "I06",
+      "label": null,
+      "annotated": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "authority_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 35,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 40,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 50,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "I07",
+      "label": null,
+      "annotated": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "authority_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 45,
+        "reason": "Insufficient information"
+      }
+    },
+    {
+      "case": "I08",
+      "label": null,
+      "annotated": {
+        "grade": null,
+        "points": 30,
+        "reason": "Insufficient information"
+      },
+      "authority_unknown": {
+        "grade": null,
+        "points": 30,
+        "reason": "Insufficient information"
+      },
+      "budget_unknown": {
+        "grade": null,
+        "points": 15,
+        "reason": "Insufficient information"
+      },
+      "currency_unknown": {
+        "grade": null,
+        "points": 20,
+        "reason": "Insufficient information"
+      },
+      "urgency_unknown": {
+        "grade": null,
+        "points": 30,
+        "reason": "Insufficient information"
+      },
+      "timeline_unknown": {
+        "grade": null,
+        "points": 20,
+        "reason": "Insufficient information"
+      }
+    }
+  ]
+}

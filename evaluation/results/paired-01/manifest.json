@@ -1,0 +1,22 @@
+{
+  "run": "paired-01",
+  "start": "2026-12-17T03:22:08.448447+00:00",
+  "config": {
+    "dataset": "holdout-v1",
+    "sha256": "227caf732b5cf31e8345cc936793f5b2f25e5dc967ed0d49c6809fc8d6077a9a",
+    "model": "gemini-3.1-flash-lite",
+    "mode": "live",
+    "prompts": {
+      "v1": "aae9b5ebf332653288018b5e8b04f9588e83a59d5b6f206ce05701e8844f78e0",
+      "v2": "76c61e2b6890aa5c1db5fab8801af1d5d4fa3d9beaf799789adeba09783310b3"
+    },
+    "engine": "fd80469f5acc0b181226279f25a1f79182d0fcdb3cdb1e96a86e5886d12dcbfb",
+    "timeout_seconds": 30,
+    "max_attempts": 3,
+    "max_output": 4096,
+    "concurrency": 1,
+    "temperature": "provider default",
+    "floors": {},
+    "catalog": []
+  }
+}
