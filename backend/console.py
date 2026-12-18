@@ -8,6 +8,7 @@ import secrets
 import time
 from collections import deque
 from contextlib import asynccontextmanager
+from copy import deepcopy
 from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
@@ -393,20 +394,36 @@ def create_console(
     cal = configured_calendar() if google else SimulatedCalendar()
     if seed:
         examples(repo)
-    api = FastAPI()
-    api.state.repository = repo
-    api.state.calendar = cal
-    api.state.writer = SandboxWriter() if hosted else GeminiWriter()
-    for mod in [routes, actions, qualification]:
-        api.include_router(mod.router)
-    for err in [Denied, EventConflict]:
-        api.add_exception_handler(err, lambda req, exc: JSONResponse({}, 409))
+    def inner(repository, calendar) -> FastAPI:
+        instance = FastAPI()
+        instance.state.repository = repository
+        instance.state.calendar = calendar
+        instance.state.writer = SandboxWriter() if hosted else GeminiWriter()
+        for mod in [routes, actions, qualification]:
+            instance.include_router(mod.router)
+        for err in [Denied, EventConflict]:
+            instance.add_exception_handler(err, lambda req, exc: JSONResponse({}, 409))
+        return instance
+
+    api = inner(repo, cal)
+    # Snapshot before any operator actions. Visitors never inherit another session.
+    seed_rows = deepcopy(repo.rows) if hosted else {}
+    sessions: dict[str, tuple[float, FastAPI]] = {}
+
+    def prune():
+        for key, (expiry, _) in list(sessions.items()):
+            if expiry <= time.monotonic():
+                del sessions[key]
+
     heartbeat = {"state": "Starting" if worker else "Off", "at": None}
 
     async def tick():
         while True:
             try:
-                await asyncio.to_thread(poll, repo, cal, api.state.writer)
+                prune()
+                for instance in [api, *(a for _, a in sessions.values() if a is not api)]:
+                    state = instance.state
+                    await asyncio.to_thread(poll, state.repository, state.calendar, state.writer)
                 heartbeat.update(state="Running", at=now())
             except Exception:  # noqa: BLE001 - report degradation without leaking provider details
                 heartbeat.update(state="Degraded")
@@ -437,8 +454,8 @@ def create_console(
     async def unavailable(request, exc):
         return Response(status_code=503)
 
-    sessions = {}
     attempts = deque()
+    starts = deque()
     writes = deque()
 
     @app.middleware("http")
@@ -452,11 +469,12 @@ def create_console(
                 or request.headers.get("content-type") != "application/json"
             ):
                 return Response(status_code=403)
-            if (
-                path != "/console/login"
-                and sessions.get(request.cookies.get(cookie), 0) <= time.monotonic()
-            ):
-                return Response(status_code=401)
+            if path != "/console/login" and not (hosted and path == "/console/demo"):
+                prune()
+                session = sessions.get(request.cookies.get(cookie))
+                if not session:
+                    return Response(status_code=401)
+                request.state.instance = session[1]
             if hosted and request.method != "GET":
                 size = request.headers.get("content-length", "")
                 if not re.fullmatch("[0-9]{1,5}", size) or int(size) > 16384:
@@ -491,13 +509,18 @@ def create_console(
         if not secrets.compare_digest(password.encode(), body.password.encode()):
             attempts.append(t)
             raise HTTPException(401)
-        sessions.clear()
+        for key, (_, instance) in list(sessions.items()):
+            if instance is api:
+                del sessions[key]
+        return begin(response, api, ttl)
+
+    def begin(response: Response, instance: FastAPI, lifetime: int):
         token = secrets.token_urlsafe(32)
-        sessions[token] = t + ttl
+        sessions[token] = time.monotonic() + lifetime, instance
         response.set_cookie(
             cookie,
             token,
-            max_age=ttl,
+            max_age=lifetime,
             secure=hosted,
             httponly=True,
             samesite="strict",
@@ -505,15 +528,32 @@ def create_console(
         )
         return {"ok": True}
 
+    if hosted:
+        @app.post("/console/demo")
+        async def demo(request: Request, response: Response):
+            prune()
+            if request.cookies.get(cookie) in sessions:
+                raise HTTPException(409)
+            t = time.monotonic()
+            while starts and starts[0] <= t - 60:
+                starts.popleft()
+            if len(starts) >= 6 or sum(a is not api for _, a in sessions.values()) >= 12:
+                raise HTTPException(429)
+            starts.append(t)
+            guest = MemoryRepository()
+            guest.rows = deepcopy(seed_rows)
+            return begin(response, inner(guest, SimulatedCalendar()), 1200)
+
     @app.post("/console/logout")
-    def logout(request: Request, response: Response):
+    async def logout(request: Request, response: Response):
         sessions.pop(request.cookies.get(cookie), None)
         response.delete_cookie(cookie, path="/console", secure=hosted)
         return {"ok": True}
 
     @app.get("/console/workspace")
-    def read():
-        return workspace(repo, cal, heartbeat)
+    def read(request: Request):
+        state = request.state.instance.state
+        return workspace(state.repository, state.calendar, heartbeat)
 
     @app.get("/console/evaluation")
     def lab():
@@ -527,6 +567,9 @@ def create_console(
 
     @app.api_route("/console/api/{path:path}", methods=["POST", "PUT"])
     async def mutate(path: str, request: Request):
+        instance = request.state.instance
+        repo = instance.state.repository
+        cal = instance.state.calendar
         if not re.fullmatch(
             r"webhooks/(instagram|website)|(?:leads/[a-f0-9-]{36}/(?:qualify|preferences)|actions/[a-f0-9-]{36}/(?:retry|execute)|offers/[a-f0-9-]{36}/confirm|meetings/[a-f0-9-]{36}/(?:cancel|reschedule)|reviews/[a-f0-9-]{36}/resolve)",
             path,
@@ -580,7 +623,7 @@ def create_console(
                 "Content-Type": "application/json",
             }
             async with httpx.AsyncClient(
-                transport=httpx.ASGITransport(app=api, raise_app_exceptions=False),
+                transport=httpx.ASGITransport(app=instance, raise_app_exceptions=False),
                 base_url="http://internal",
             ) as client:
                 res = await client.request(

@@ -76,3 +76,6 @@ Codex used the three blocked sequences in the archived execution baseline to dia
 ## 2026-12-18 · Phase 9 · Render demo preparation
 
 Codex prepared an isolated Docker build, protected sandbox entry point and regression tests for evaluator access. Archived examples support a keyless demo. No live evaluation or hosted CRM access is required. Frontend build and lint passed. Offline backend tests passed 120 checks with eight skipped. Hosted verification and human review pending.
+### 2026-12-18 · Public demo access
+
+Codex added one-click access to isolated, temporary Render sandboxes and tested separation between two visitors and the operator. The local console keeps its existing sign-in requirement.

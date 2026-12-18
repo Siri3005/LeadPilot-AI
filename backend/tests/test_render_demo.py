@@ -30,6 +30,22 @@ def test_render_sandbox(monkeypatch, tmp_path):
         assert data["system"]["calendar"] == data["system"]["delivery"] == "simulated"
         assert len(data["leads"]) == 20
         assert len(client.get("/console/evaluation").json()["cases"]) == 60
+        operator = client.cookies.get("__Secure-pilot")
+        client.cookies.clear()
+        assert client.post("/console/demo", json={}, headers={"Origin": "https://other.onrender.com"}).status_code == 403
+        assert client.post("/console/demo", json={}).is_success
+        assert client.post("/console/demo", json={}).status_code == 409
+        guest = client.cookies.get("__Secure-pilot")
+        assert guest and guest != operator
+        body = {"sender_id": "visitor", "message_id": "one", "email": "visitor@example.invalid", "text": "Need a CRM"}
+        assert client.post("/console/api/webhooks/instagram", json=body).is_success
+        assert len(client.get("/console/workspace").json()["leads"]) == 21
+        client.cookies.clear()
+        assert client.post("/console/demo", json={}).is_success
+        assert len(client.get("/console/workspace").json()["leads"]) == 20
+        assert client.post("/console/logout", json={}).is_success
+        client.cookies.set("__Secure-pilot", operator, domain="test.onrender.com", path="/console")
+        assert len(client.get("/console/workspace").json()["leads"]) == 20
         assert client.post("/console/logout", json={}).is_success
         assert client.get("/console/workspace").status_code == 401
 

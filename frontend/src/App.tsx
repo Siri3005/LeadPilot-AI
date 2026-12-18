@@ -79,6 +79,7 @@ function Brand() {
   );
 }
 function Shell() {
+  const [guest, setGuest] = useState(import.meta.env.VITE_RENDER_DEMO === "true");
   const [data, set] = useState<Workspace>(),
     [locked, lock] = useState(false),
     [error, fail] = useState(""),
@@ -195,7 +196,8 @@ function Shell() {
             const password = new FormData(e.currentTarget).get("password");
             mark("login");
             try {
-              await request("login", { password });
+              if (guest) await request("demo", {});
+              else await request("login", { password });
               await reload();
             } catch (e) {
               fail((e as Error).message);
@@ -205,6 +207,13 @@ function Shell() {
           }}
         >
           <Brand />
+          {guest ? (
+            <>
+              <h1>Explore LeadPilot AI</h1>
+              <p>Explore 20 synthetic leads, archived AI scores and simulated bookings in your own 20-minute sandbox.</p>
+              <p>Use synthetic data only. Live Gemini is off.</p>
+            </>
+          ) : (<>
           <h1>Operator sign in</h1>
           <p>
             Enter the operator passphrase. Use synthetic data only.
@@ -218,10 +227,16 @@ function Shell() {
               required
             />
           </label>
+          </>)}
           {error && <p role="alert">{error}</p>}
           <button disabled={!!busy} className="primary">
-            Sign in
+            {guest ? (busy ? "Opening demo…" : "Explore Live Demo") : "Sign in"}
           </button>
+          {import.meta.env.VITE_RENDER_DEMO === "true" && (
+            <button type="button" disabled={!!busy} onClick={() => { fail(""); setGuest(!guest); }}>
+              {guest ? "Operator sign in" : "Back to demo"}
+            </button>
+          )}
         </form>
       </div>
     );
