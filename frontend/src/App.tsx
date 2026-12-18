@@ -207,8 +207,7 @@ function Shell() {
           <Brand />
           <h1>Operator sign in</h1>
           <p>
-            Use the temporary passphrase you chose when starting the local
-            workspace.
+            Enter the operator passphrase. Use synthetic data only.
           </p>
           <label>
             Passphrase
@@ -379,7 +378,9 @@ function Shell() {
                         ? "Synthetic workspace · Phase 5 replay and local enquiries"
                         : "Persistent CRM · Verify record origin before acting",
                       "Inspect conversations, qualification and next steps.",
-                      "Synthetic enquiries only · Live Gemini on qualification",
+                      data.system.gemini
+                        ? "Synthetic enquiries only · Live Gemini on qualification"
+                        : "Synthetic enquiries only · Live Gemini disabled",
                       data.system.calendar +
                         " calendar · Times shown in your local timezone",
                       "Consent-aware queue · Simulated delivery only",

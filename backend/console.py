@@ -1,4 +1,4 @@
-"""Single-process local operator console. No public API keys in the browser."""
+"""Single-process operator console. No public API keys in the browser."""
 
 import asyncio
 import json
@@ -346,6 +346,12 @@ class Login(BaseModel):
     password: str = Field(min_length=1, max_length=256)
 
 
+class SandboxWriter:
+    def compose(self, run, messages, step: int) -> tuple[str, dict]:
+        choice = Choice(greeting="Hello", question="scope" if step == 1 else "next")
+        return render(choice, run, step), {"model": "sandbox-template"}
+
+
 def create_console(
     password: str,
     *,
@@ -355,9 +361,17 @@ def create_console(
     google=False,
     port=8765,
     ttl=7200,
+    public_host: str | None = None,
 ):
-    host = f"127.0.0.1:{port}"
-    cookie = f"pilot_{port}"
+    hosted = public_host is not None
+    if hosted and (
+        persistent or google or os.getenv("GEMINI_API_KEY")
+        or not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.onrender\.com", public_host)
+    ):
+        raise ValueError("Expected a keyless Render sandbox")
+    host = public_host or f"127.0.0.1:{port}"
+    origin = ("https://" if hosted else "http://") + host
+    cookie = "__Secure-pilot" if hosted else f"pilot_{port}"
     if not 12 <= len(password) <= 256:
         raise ValueError("Choose 12–256 characters")
     if persistent and (seed or worker):
@@ -382,7 +396,7 @@ def create_console(
     api = FastAPI()
     api.state.repository = repo
     api.state.calendar = cal
-    api.state.writer = GeminiWriter()
+    api.state.writer = SandboxWriter() if hosted else GeminiWriter()
     for mod in [routes, actions, qualification]:
         api.include_router(mod.router)
     for err in [Denied, EventConflict]:
@@ -409,7 +423,11 @@ def create_console(
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.inner = api
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=[public_host or "127.0.0.1"])
+
+    @app.get("/healthz")
+    def health():
+        return {"ok": True}
 
     @app.exception_handler(RequestValidationError)
     async def invalid(request, exc):
@@ -421,6 +439,7 @@ def create_console(
 
     sessions = {}
     attempts = deque()
+    writes = deque()
 
     @app.middleware("http")
     async def gate(request: Request, call_next):
@@ -429,7 +448,7 @@ def create_console(
             return Response(status_code=403)
         if path.startswith("/console/"):
             if request.method != "GET" and (
-                request.headers.get("origin") != "http://" + host
+                request.headers.get("origin") != origin
                 or request.headers.get("content-type") != "application/json"
             ):
                 return Response(status_code=403)
@@ -438,7 +457,20 @@ def create_console(
                 and sessions.get(request.cookies.get(cookie), 0) <= time.monotonic()
             ):
                 return Response(status_code=401)
+            if hosted and request.method != "GET":
+                size = request.headers.get("content-length", "")
+                if not re.fullmatch("[0-9]{1,5}", size) or int(size) > 16384:
+                    return Response(status_code=413)
+                if path.startswith("/console/api/"):
+                    t = time.monotonic()
+                    while writes and writes[0] <= t - 60:
+                        writes.popleft()
+                    if len(writes) >= 30:
+                        return Response(status_code=429)
+                    writes.append(t)
         result = await call_next(request)
+        if hosted:
+            result.headers["Strict-Transport-Security"] = "max-age=31536000"
         result.headers.update(
             {
                 "Cache-Control": "no-store",
@@ -466,6 +498,7 @@ def create_console(
             cookie,
             token,
             max_age=ttl,
+            secure=hosted,
             httponly=True,
             samesite="strict",
             path="/console",
@@ -475,7 +508,7 @@ def create_console(
     @app.post("/console/logout")
     def logout(request: Request, response: Response):
         sessions.pop(request.cookies.get(cookie), None)
-        response.delete_cookie(cookie, path="/console")
+        response.delete_cookie(cookie, path="/console", secure=hosted)
         return {"ok": True}
 
     @app.get("/console/workspace")

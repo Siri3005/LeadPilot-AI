@@ -73,3 +73,6 @@ Codex implemented a cross-revision outreach cap using the existing transactional
 ## Warm follow-up correction
 
 Codex used the three blocked sequences in the archived execution baseline to diagnose exact service matching and dependent job handling. It implemented constrained category wording, a neutral fallback, audited cancellation and fresh synthetic tests. The rerun uses the same archived inputs and is a regression comparison. No live prompt comparison or external delivery was performed.
+## 2026-12-18 · Phase 9 · Render demo preparation
+
+Codex prepared an isolated Docker build, protected sandbox entry point and regression tests for evaluator access. Archived examples support a keyless demo. No live evaluation or hosted CRM access is required. Frontend build and lint passed. Offline backend tests passed 120 checks with eight skipped. Hosted verification and human review pending.

@@ -416,7 +416,9 @@ export function Playground() {
       ) : (
         <Panel title="Qualification result">
           <Empty>
-            Submit a synthetic enquiry, then choose Qualify to run the workflow.
+            {system.gemini
+              ? "Submit a synthetic enquiry, then choose Qualify to run the workflow."
+              : "Explore archived qualifications in Lead Inbox. New enquiries are intake only."}
           </Empty>
           <p>
             {system.gemini
